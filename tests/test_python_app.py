@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_command_bus_status_enum_values(self):
+        from app.command_bus import CommandBusStatus, CommandBusValidationError
+        record = CommandBusValidationError().create("enum-test", payload={"status": CommandBusStatus.ACTIVE})
+        self.assertEqual(record.status, "active")
+
 if __name__ == "__main__":
     unittest.main()
