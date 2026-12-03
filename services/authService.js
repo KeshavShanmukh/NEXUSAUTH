@@ -313,26 +313,22 @@ class AuthService {
 
   logout(token, userId = null) {
     if (!token) return true;
-    try {
-      const decoded = jwt.decode(token);
-      const tokenHash = hashToken(token);
+    const decoded = jwt.decode(token);
+    const tokenHash = hashToken(token);
 
-      const revokeStmt = this.db.prepare(`
-        UPDATE user_sessions
-        SET is_revoked = 1
-        WHERE token_hash = ? OR (id = ? AND user_id = ?)
-      `);
-      revokeStmt.run(tokenHash, decoded ? decoded.sessionId : '', userId || (decoded ? decoded.userId : ''));
+    const revokeStmt = this.db.prepare(`
+      UPDATE user_sessions
+      SET is_revoked = 1
+      WHERE token_hash = ? OR (id = ? AND user_id = ?)
+    `);
+    revokeStmt.run(tokenHash, decoded ? decoded.sessionId : '', userId || (decoded ? decoded.userId : ''));
 
-      if (decoded && decoded.email) {
-        this.recordAuthEvent({
-          userId: decoded.userId,
-          email: decoded.email,
-          eventType: 'logout'
-        });
-      }
-    } catch {
-      // Ignore token decode error during logout
+    if (decoded && decoded.email) {
+      this.recordAuthEvent({
+        userId: decoded.userId,
+        email: decoded.email,
+        eventType: 'logout'
+      });
     }
     return true;
   }
