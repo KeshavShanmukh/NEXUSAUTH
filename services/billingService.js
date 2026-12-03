@@ -188,13 +188,35 @@ class BillingService {
 
   cancelSubscription(userId) {
     const now = new Date().toISOString();
-    this.db.prepare(`
+    const subscription = this.db.prepare(`
+      SELECT id, cancel_at_period_end
+      FROM user_subscriptions
+      WHERE user_id = ?
+    `).get(userId);
+
+    if (!subscription) {
+      const err = new Error('No active subscription found');
+      err.statusCode = 404;
+      throw err;
+    }
+
+    if (subscription.cancel_at_period_end === 1) {
+      return { success: true, alreadyScheduled: true, message: 'Subscription cancellation is already scheduled for the end of the current billing period.' };
+    }
+
+    const result = this.db.prepare(`
       UPDATE user_subscriptions
       SET cancel_at_period_end = 1, updated_at = ?
       WHERE user_id = ?
     `).run(now, userId);
 
-    return { success: true, message: 'Subscription will be canceled at the end of the current billing period.' };
+    if (result.changes === 0) {
+      const err = new Error('No active subscription found');
+      err.statusCode = 404;
+      throw err;
+    }
+
+    return { success: true, alreadyScheduled: false, message: 'Subscription will be canceled at the end of the current billing period.' };
   }
 }
 
