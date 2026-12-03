@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_deployment_record_status_enum_values(self):
+        from app.deployment_record import DeploymentRecordStatus,DeploymentRecordValidationError
+        record=DeploymentRecordValidationError().create("enum-test",payload={"status":DeploymentRecordStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
