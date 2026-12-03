@@ -176,7 +176,8 @@ class BillingService {
           // Downgrade to free tier
           this.db.prepare(`
             UPDATE user_subscriptions
-            SET plan_id = 'free', status = 'active', updated_at = ?
+            SET plan_id = 'free', status = 'canceled',
+                cancel_at_period_end = 0, updated_at = ?
             WHERE user_id = ?
           `).run(now, userId);
         }
