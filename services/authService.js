@@ -469,7 +469,7 @@ class AuthService {
     return { success: true, message: 'Password has been reset successfully. Please log in with your new password.' };
   }
 
-  async changePassword(userId, { currentPassword, newPassword }) {
+  async changePassword(userId, { currentPassword, newPassword, sessionId }) {
     if (!currentPassword || !newPassword) {
       throw new Error('Current and new password are required');
     }
@@ -495,9 +495,14 @@ class AuthService {
     const newHash = await bcrypt.hash(newPassword, 10);
     const now = new Date().toISOString();
 
-    this.db.prepare(`
-      UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?
-    `).run(newHash, now, userId);
+    this.db.transaction(() => {
+      this.db.prepare(`
+        UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?
+      `).run(newHash, now, userId);
+      this.db.prepare(`
+        UPDATE user_sessions SET is_revoked = 1 WHERE user_id = ? AND id != ?
+      `).run(userId, sessionId || '');
+    })();
 
     return { success: true, message: 'Password updated successfully.' };
   }
