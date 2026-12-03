@@ -100,14 +100,17 @@ class AuthService {
       userAgent
     });
 
-    return {
+    const result = {
       userId,
       email: cleanEmail,
       firstName,
       lastName,
-      emailVerified: false,
-      verificationToken: verificationRawToken // In testing/dev, token is returned for instant verification
+      emailVerified: false
     };
+    if (config.nodeEnv !== 'production') {
+      result.verificationToken = verificationRawToken;
+    }
+    return result;
   }
 
   async login({ email, password, mfaCode = null, ipAddress = '', userAgent = '', isAdminLogin = false }) {

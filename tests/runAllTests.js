@@ -4,6 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const { getDatabase, closeDatabase } = require('../db/database');
 const { seedDatabase } = require('../db/seed');
+const config = require('../config');
 
 // Dedicated clean test database with unique identifier per execution
 const testDbPath = path.resolve(__dirname, `../data/test_${Date.now()}_${process.pid}.db`);
@@ -54,6 +55,32 @@ async function startSuite() {
   let secondUserToken = '';
   let freeUserId = '';
   let secondUserId = '';
+
+  await runTest('0.1 Production registration does not return the verification token', async () => {
+    const previousNodeEnv = config.nodeEnv;
+    let userId = null;
+    config.nodeEnv = 'production';
+
+    try {
+      const registration = await request(app)
+        .post('/api/v1/auth/register')
+        .send({
+          email: 'production-registration@example.com',
+          password: 'StrongPassword123!',
+          firstName: 'Production',
+          lastName: 'Registration'
+        });
+
+      userId = registration.body.user && registration.body.user.id;
+      assert.strictEqual(registration.status, 201);
+      assert.strictEqual(registration.body.verificationToken, undefined);
+    } finally {
+      config.nodeEnv = previousNodeEnv;
+      if (userId) {
+        getDatabase().prepare(`DELETE FROM users WHERE id = ?`).run(userId);
+      }
+    }
+  });
 
   // 1. Successful and Unsuccessful Login
   await runTest('1.1 Super Admin successful login', async () => {
