@@ -108,6 +108,17 @@ async function startSuite() {
     freeUserId = res.body.user.id;
   });
 
+  await runTest('1.5 Admin user totals honor the selected plan filter', async () => {
+    const res = await request(app)
+      .get('/api/v1/admin/users?plan=free')
+      .set('Authorization', `Bearer ${superAdminToken}`);
+
+    assert.strictEqual(res.status, 200);
+    assert.ok(res.body.users.length > 0);
+    assert.ok(res.body.users.every(user => user.plan.id === 'free'));
+    assert.strictEqual(res.body.total, res.body.users.length);
+  });
+
   // 2. Duplicate Registration and Email Verification
   await runTest('2.1 User registration creates account with unverified email', async () => {
     const res = await request(app)
