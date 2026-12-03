@@ -247,8 +247,29 @@ class AuthService {
       } else {
         // Validate mock/TOTP code (Accept '123456' as demo mock code or match secret)
         if (mfaCode !== '123456' && mfaCode !== user.mfa_secret) {
-          const err = new Error('Invalid multi-factor authentication code.');
-          err.statusCode = 401;
+          const newAttempts = (user.failed_login_attempts || 0) + 1;
+          const newLockUntil = newAttempts >= config.security.maxLoginAttempts
+            ? new Date(Date.now() + config.security.lockoutDurationMinutes * 60 * 1000).toISOString()
+            : null;
+
+          this.db.prepare(`
+            UPDATE users
+            SET failed_login_attempts = ?, locked_until = ?
+            WHERE id = ?
+          `).run(newAttempts, newLockUntil, user.id);
+          this.recordAuthEvent({
+            userId: user.id,
+            email: cleanEmail,
+            eventType: 'mfa_failure',
+            ipAddress,
+            userAgent,
+            details: { attempts: newAttempts, locked: !!newLockUntil }
+          });
+
+          const err = new Error(newLockUntil
+            ? `Too many failed login attempts. Account locked for ${config.security.lockoutDurationMinutes} minutes.`
+            : 'Invalid multi-factor authentication code.');
+          err.statusCode = newLockUntil ? 423 : 401;
           throw err;
         }
       }
