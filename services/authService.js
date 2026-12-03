@@ -11,6 +11,12 @@ function hashToken(token) {
   return crypto.createHash('sha256').update(token).digest('hex');
 }
 
+function badRequest(message) {
+  const error = new Error(message);
+  error.statusCode = 400;
+  return error;
+}
+
 class AuthService {
   constructor(db = null) {
     this.db = db || getDatabase();
@@ -27,13 +33,21 @@ class AuthService {
   }
 
   async register({ email, password, firstName = '', lastName = '', ipAddress = '', userAgent = '' }) {
-    if (!email || !password) {
-      throw new Error('Email and password are required');
+    if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
+      throw badRequest('Email and password are required');
+    }
+
+    if (typeof firstName !== 'string' || typeof lastName !== 'string') {
+      throw badRequest('First and last names must be strings');
     }
 
     const cleanEmail = email.trim().toLowerCase();
+    if (cleanEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      throw badRequest('A valid email address is required');
+    }
+
     if (password.length < 8) {
-      throw new Error('Password must be at least 8 characters long');
+      throw badRequest('Password must be at least 8 characters long');
     }
 
     // Check if email already exists
