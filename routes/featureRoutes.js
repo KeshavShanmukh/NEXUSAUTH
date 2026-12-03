@@ -431,7 +431,11 @@ router.post('/consume', (req, res, next) => {
   // Check idempotency first: if already processed, return existing
   if (idempotencyKey) {
     const db = getDatabase();
-    const existing = db.prepare(`SELECT * FROM usage_events WHERE idempotency_key = ?`).get(idempotencyKey);
+    const storageKey = usageService.getIdempotencyStorageKey(req.user.id, idempotencyKey);
+    const existing = db.prepare(`
+      SELECT * FROM usage_events
+      WHERE user_id = ? AND idempotency_key IN (?, ?)
+    `).get(req.user.id, storageKey, idempotencyKey);
     if (existing) {
       return res.status(200).json({
         success: true,
