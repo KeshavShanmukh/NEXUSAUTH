@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_analytics_events_status_enum_values(self):
+        from app.analytics_events import AnalyticsEventsStatus, AnalyticsEventsValidationError
+        record = AnalyticsEventsValidationError().create("enum-test", payload={"status": AnalyticsEventsStatus.ACTIVE})
+        self.assertEqual(record.status, "active")
+
 if __name__ == "__main__":
     unittest.main()
