@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_configuration_store_status_enum_values(self):
+        from app.configuration_store import ConfigurationStoreStatus,ConfigurationStoreValidationError
+        record=ConfigurationStoreValidationError().create("enum-test",payload={"status":ConfigurationStoreStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
