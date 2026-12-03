@@ -75,7 +75,13 @@ router.get('/users', requirePermission('users:read'), (req, res, next) => {
     const users = db.prepare(sql).all(...params);
 
     // Get total count
-    let countSql = `SELECT COUNT(DISTINCT u.id) as total FROM users u WHERE 1=1`;
+    let countSql = `
+      SELECT COUNT(DISTINCT u.id) as total
+      FROM users u
+      LEFT JOIN user_subscriptions us ON u.id = us.user_id
+      LEFT JOIN subscription_plans sp ON us.plan_id = sp.id
+      WHERE 1=1
+    `;
     const countParams = [];
     if (search) {
       countSql += ` AND (u.email LIKE ? OR u.first_name LIKE ? OR u.last_name LIKE ?)`;
@@ -84,6 +90,10 @@ router.get('/users', requirePermission('users:read'), (req, res, next) => {
     if (status) {
       countSql += ` AND u.status = ?`;
       countParams.push(status);
+    }
+    if (plan) {
+      countSql += ` AND sp.id = ?`;
+      countParams.push(plan);
     }
     const { total } = db.prepare(countSql).get(...countParams);
 
