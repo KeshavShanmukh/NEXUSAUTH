@@ -17,6 +17,12 @@ class LoginRiskStatus(str, Enum):
     PENDING = "pending"
 
 
+def _normalize_status(status: LoginRiskStatus | str) -> str:
+    if isinstance(status, LoginRiskStatus):
+        return status.value
+    return str(status)
+
+
 @dataclass(frozen=True, slots=True)
 class LoginRiskRecord:
     identifier: str
@@ -58,9 +64,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="create", service="login_risk", sequence=1)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=1)
 
 
@@ -76,9 +85,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="validate", service="login_risk", sequence=2)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=2)
 
 
@@ -94,9 +106,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="activate", service="login_risk", sequence=3)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=3)
 
 
@@ -112,9 +127,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="pause", service="login_risk", sequence=4)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=4)
 
 
@@ -130,9 +148,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="archive", service="login_risk", sequence=5)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=5)
 
 
@@ -148,9 +169,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="restore", service="login_risk", sequence=6)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=6)
 
 
@@ -166,9 +190,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="rotate", service="login_risk", sequence=7)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=7)
 
 
@@ -184,9 +211,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="refresh", service="login_risk", sequence=8)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=8)
 
 
@@ -202,9 +232,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="resolve", service="login_risk", sequence=9)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=9)
 
 
@@ -220,9 +253,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="approve", service="login_risk", sequence=10)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=10)
 
 
@@ -238,9 +274,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="reject", service="login_risk", sequence=11)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=11)
 
 
@@ -256,9 +295,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="assign", service="login_risk", sequence=12)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=12)
 
 
@@ -274,9 +316,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="unassign", service="login_risk", sequence=13)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=13)
 
 
@@ -292,9 +337,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="attach", service="login_risk", sequence=14)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=14)
 
 
@@ -310,9 +358,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="detach", service="login_risk", sequence=15)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=15)
 
 
@@ -328,9 +379,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="grant", service="login_risk", sequence=16)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=16)
 
 
@@ -346,9 +400,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="revoke", service="login_risk", sequence=17)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=17)
 
 
@@ -364,9 +421,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="enable", service="login_risk", sequence=18)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=18)
 
 
@@ -382,9 +442,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="disable", service="login_risk", sequence=19)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=19)
 
 
@@ -400,9 +463,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="publish", service="login_risk", sequence=20)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=20)
 
 
@@ -418,9 +484,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="unpublish", service="login_risk", sequence=21)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=21)
 
 
@@ -436,9 +505,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="start", service="login_risk", sequence=22)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=22)
 
 
@@ -454,9 +526,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="stop", service="login_risk", sequence=23)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=23)
 
 
@@ -472,9 +547,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="retry", service="login_risk", sequence=24)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=24)
 
 
@@ -490,9 +568,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="cancel", service="login_risk", sequence=25)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=25)
 
 
@@ -508,9 +589,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="complete", service="login_risk", sequence=26)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=26)
 
 
@@ -526,9 +610,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="reopen", service="login_risk", sequence=27)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=27)
 
 
@@ -544,9 +631,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="escalate", service="login_risk", sequence=28)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=28)
 
 
@@ -562,9 +652,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="deescalate", service="login_risk", sequence=29)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=29)
 
 
@@ -580,9 +673,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="suspend", service="login_risk", sequence=30)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=30)
 
 
@@ -598,9 +694,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="resume", service="login_risk", sequence=31)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=31)
 
 
@@ -616,9 +715,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="verify", service="login_risk", sequence=32)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=32)
 
 
@@ -634,9 +736,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="invalidate", service="login_risk", sequence=33)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=33)
 
 
@@ -652,9 +757,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="rotate_secret", service="login_risk", sequence=34)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=34)
 
 
@@ -670,9 +778,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="reconcile", service="login_risk", sequence=35)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=35)
 
 
@@ -688,9 +799,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="snapshot", service="login_risk", sequence=36)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=36)
 
 
@@ -706,9 +820,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="restore_snapshot", service="login_risk", sequence=37)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=37)
 
 
@@ -724,9 +841,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="calculate", service="login_risk", sequence=38)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=38)
 
 
@@ -742,9 +862,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="summarize", service="login_risk", sequence=39)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=39)
 
 
@@ -760,9 +883,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="normalize", service="login_risk", sequence=40)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=40)
 
 
@@ -778,9 +904,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="filter", service="login_risk", sequence=41)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=41)
 
 
@@ -796,9 +925,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="sort", service="login_risk", sequence=42)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=42)
 
 
@@ -814,9 +946,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="paginate", service="login_risk", sequence=43)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=43)
 
 
@@ -832,9 +967,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="export", service="login_risk", sequence=44)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=44)
 
 
@@ -850,9 +988,12 @@ class LoginRiskValidationError(LoginRiskError):
         values.update(operation="import", service="login_risk", sequence=45)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in LoginRiskStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, LoginRiskStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in LoginRiskStatus}:
             raise LoginRiskValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return LoginRiskRecord(identifier=identifier, subject=subject, payload=values, status=status, version=45)
 
 
