@@ -313,7 +313,7 @@ const AdminView = {
                     ` : `
                       <button class="btn btn-success btn-sm" onclick="AdminView.toggleUserStatus('${u.id}', 'active')">Reactivate</button>
                     `}
-                    <button class="btn btn-secondary btn-sm" onclick="AdminView.showQuotaOverrideModal('${u.id}', '${u.email}')">Override Quota</button>
+                    <button class="btn btn-secondary btn-sm js-quota-override" data-user-id="${this.escape(u.id)}" data-user-email="${this.escape(u.email)}">Override Quota</button>
                     <button class="btn btn-danger btn-sm" title="Delete User" onclick="AdminView.deleteUser('${u.id}')">🗑️</button>
                   </div>
                 </td>
@@ -323,6 +323,12 @@ const AdminView = {
         </table>
       </div>
     `;
+
+    el.querySelectorAll('.js-quota-override').forEach(button => {
+      button.addEventListener('click', () => {
+        this.showQuotaOverrideModal(button.dataset.userId, button.dataset.userEmail);
+      });
+    });
   },
 
   searchUsers() {
