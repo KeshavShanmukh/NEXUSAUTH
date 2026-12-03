@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_data_retention_status_enum_values(self):
+        from app.data_retention import DataRetentionStatus,DataRetentionValidationError
+        record=DataRetentionValidationError().create("enum-test",payload={"status":DataRetentionStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
