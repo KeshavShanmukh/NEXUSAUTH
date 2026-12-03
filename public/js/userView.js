@@ -264,19 +264,24 @@ const UserView = {
               </tr>
             </thead>
             <tbody>
-              ${this.sessions.map(s => `
-                <tr>
-                  <td>${this.escape(s.user_agent.substring(0, 45) || 'Web Browser')}...</td>
-                  <td><code>${s.ip_address || '127.0.0.1'}</code></td>
-                  <td>${new Date(s.last_active_at).toLocaleTimeString()}</td>
-                  <td><span class="badge ${s.is_revoked ? 'badge-suspended' : 'badge-active'}">${s.is_revoked ? 'Revoked' : 'Active'}</span></td>
-                  <td>
-                    ${!s.is_revoked ? `
-                      <button class="btn btn-danger btn-sm" onclick="UserView.revokeSession('${s.id}')">Revoke</button>
-                    ` : '—'}
-                  </td>
-                </tr>
-              `).join('')}
+              ${this.sessions.map(s => {
+                const isExpired = Date.now() >= new Date(s.expires_at).getTime();
+                const isInactive = s.is_revoked || isExpired;
+                const status = s.is_revoked ? 'Revoked' : isExpired ? 'Expired' : 'Active';
+                return `
+                  <tr>
+                    <td>${this.escape(s.user_agent.substring(0, 45) || 'Web Browser')}...</td>
+                    <td><code>${s.ip_address || '127.0.0.1'}</code></td>
+                    <td>${new Date(s.last_active_at).toLocaleTimeString()}</td>
+                    <td><span class="badge ${isInactive ? 'badge-suspended' : 'badge-active'}">${status}</span></td>
+                    <td>
+                      ${!isInactive ? `
+                        <button class="btn btn-danger btn-sm" onclick="UserView.revokeSession('${s.id}')">Revoke</button>
+                      ` : '—'}
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
             </tbody>
           </table>
         </div>
