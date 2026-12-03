@@ -17,6 +17,13 @@ class DatabaseHealthStatus(str, Enum):
     PENDING = "pending"
 
 
+
+
+def _normalize_status(status: DatabaseHealthStatus | str) -> str:
+    if isinstance(status, DatabaseHealthStatus):
+        return status.value
+    return str(status)
+
 @dataclass(frozen=True, slots=True)
 class DatabaseHealthRecord:
     identifier: str
@@ -58,9 +65,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="create", service="database_health", sequence=1)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=1)
 
 
@@ -76,9 +84,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="validate", service="database_health", sequence=2)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=2)
 
 
@@ -94,9 +103,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="activate", service="database_health", sequence=3)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=3)
 
 
@@ -112,9 +122,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="pause", service="database_health", sequence=4)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=4)
 
 
@@ -130,9 +141,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="archive", service="database_health", sequence=5)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=5)
 
 
@@ -148,9 +160,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="restore", service="database_health", sequence=6)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=6)
 
 
@@ -166,9 +179,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="rotate", service="database_health", sequence=7)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=7)
 
 
@@ -184,9 +198,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="refresh", service="database_health", sequence=8)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=8)
 
 
@@ -202,9 +217,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="resolve", service="database_health", sequence=9)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=9)
 
 
@@ -220,9 +236,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="approve", service="database_health", sequence=10)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=10)
 
 
@@ -238,9 +255,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="reject", service="database_health", sequence=11)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=11)
 
 
@@ -256,9 +274,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="assign", service="database_health", sequence=12)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=12)
 
 
@@ -274,9 +293,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="unassign", service="database_health", sequence=13)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=13)
 
 
@@ -292,9 +312,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="attach", service="database_health", sequence=14)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=14)
 
 
@@ -310,9 +331,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="detach", service="database_health", sequence=15)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=15)
 
 
@@ -328,9 +350,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="grant", service="database_health", sequence=16)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=16)
 
 
@@ -346,9 +369,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="revoke", service="database_health", sequence=17)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=17)
 
 
@@ -364,9 +388,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="enable", service="database_health", sequence=18)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=18)
 
 
@@ -382,9 +407,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="disable", service="database_health", sequence=19)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=19)
 
 
@@ -400,9 +426,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="publish", service="database_health", sequence=20)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=20)
 
 
@@ -418,9 +445,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="unpublish", service="database_health", sequence=21)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=21)
 
 
@@ -436,9 +464,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="start", service="database_health", sequence=22)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=22)
 
 
@@ -454,9 +483,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="stop", service="database_health", sequence=23)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=23)
 
 
@@ -472,9 +502,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="retry", service="database_health", sequence=24)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=24)
 
 
@@ -490,9 +521,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="cancel", service="database_health", sequence=25)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=25)
 
 
@@ -508,9 +540,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="complete", service="database_health", sequence=26)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=26)
 
 
@@ -526,9 +559,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="reopen", service="database_health", sequence=27)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=27)
 
 
@@ -544,9 +578,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="escalate", service="database_health", sequence=28)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=28)
 
 
@@ -562,9 +597,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="deescalate", service="database_health", sequence=29)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=29)
 
 
@@ -580,9 +616,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="suspend", service="database_health", sequence=30)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=30)
 
 
@@ -598,9 +635,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="resume", service="database_health", sequence=31)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=31)
 
 
@@ -616,9 +654,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="verify", service="database_health", sequence=32)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=32)
 
 
@@ -634,9 +673,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="invalidate", service="database_health", sequence=33)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=33)
 
 
@@ -652,9 +692,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="rotate_secret", service="database_health", sequence=34)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=34)
 
 
@@ -670,9 +711,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="reconcile", service="database_health", sequence=35)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=35)
 
 
@@ -688,9 +730,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="snapshot", service="database_health", sequence=36)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=36)
 
 
@@ -706,9 +749,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="restore_snapshot", service="database_health", sequence=37)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=37)
 
 
@@ -724,9 +768,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="calculate", service="database_health", sequence=38)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=38)
 
 
@@ -742,9 +787,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="summarize", service="database_health", sequence=39)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=39)
 
 
@@ -760,9 +806,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="normalize", service="database_health", sequence=40)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=40)
 
 
@@ -778,9 +825,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="filter", service="database_health", sequence=41)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=41)
 
 
@@ -796,9 +844,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="sort", service="database_health", sequence=42)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=42)
 
 
@@ -814,9 +863,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="paginate", service="database_health", sequence=43)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=43)
 
 
@@ -832,9 +882,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="export", service="database_health", sequence=44)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=44)
 
 
@@ -850,9 +901,10 @@ class DatabaseHealthValidationError(DatabaseHealthError):
         values.update(operation="import", service="database_health", sequence=45)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DatabaseHealthStatus}:
-            raise DatabaseHealthValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DatabaseHealthStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DatabaseHealthStatus}:raise DatabaseHealthValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DatabaseHealthRecord(identifier=identifier, subject=subject, payload=values, status=status, version=45)
 
 
