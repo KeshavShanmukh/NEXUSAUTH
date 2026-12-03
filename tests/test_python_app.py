@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_cache_backend_status_enum_values(self):
+        from app.cache_backend import CacheBackendStatus, CacheBackendValidationError
+        record = CacheBackendValidationError().create("enum-test", payload={"status": CacheBackendStatus.ACTIVE})
+        self.assertEqual(record.status, "active")
+
 if __name__ == "__main__":
     unittest.main()
