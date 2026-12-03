@@ -261,6 +261,9 @@ placeholder secrets to a public environment.
 
 - `.env` is local-only and is ignored by Git.
 - `.env.example` contains placeholders only; it must not contain real credentials.
+- Set `CORS_ALLOWED_ORIGINS` to a comma-separated list of exact frontend origins
+  (for example, `https://app.example.com`). Cross-origin requests are disabled
+  unless an origin is explicitly listed; same-origin requests continue to work.
 - If any credential was previously committed, rotate it at its source. Removing a
   file from the latest snapshot does not erase it from older Git history.
 - Use a managed secret store for production deployments.

@@ -20,7 +20,9 @@ const app = express();
 
 // Middleware
 app.use(cors({
-  origin: true,
+  origin(origin, callback) {
+    callback(null, Boolean(origin && config.corsAllowedOrigins.includes(origin)));
+  },
   credentials: true
 }));
 app.use(cookieParser(config.cookieSecret));

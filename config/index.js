@@ -7,6 +7,10 @@ module.exports = {
   jwtSecret: process.env.JWT_SECRET || 'fallback_development_secret_only_change_in_production',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '24h',
   cookieSecret: process.env.COOKIE_SECRET || 'cookie_secret_fallback_key',
+  corsAllowedOrigins: (process.env.CORS_ALLOWED_ORIGINS || '')
+    .split(',')
+    .map(origin => origin.trim())
+    .filter(Boolean),
   get dbPath() {
     return process.env.DATABASE_PATH || path.resolve(__dirname, '../data/platform.db');
   },
