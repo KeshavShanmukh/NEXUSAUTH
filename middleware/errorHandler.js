@@ -8,21 +8,25 @@ function correlationIdMiddleware(req, res, next) {
 
 function errorHandler(err, req, res, next) {
   const statusCode = err.statusCode || (err.status ? err.status : 500);
-  const errorCode = err.code || (statusCode === 404 ? 'NOT_FOUND' : statusCode === 403 ? 'FORBIDDEN' : statusCode === 401 ? 'UNAUTHORIZED' : 'INTERNAL_SERVER_ERROR');
+  const isProduction = process.env.NODE_ENV === 'production';
+  const isInternalError = statusCode >= 500;
+  const errorCode = isProduction && isInternalError
+    ? 'INTERNAL_SERVER_ERROR'
+    : err.code || (statusCode === 404 ? 'NOT_FOUND' : statusCode === 403 ? 'FORBIDDEN' : statusCode === 401 ? 'UNAUTHORIZED' : 'INTERNAL_SERVER_ERROR');
 
   const response = {
     error: {
       code: errorCode,
-      message: err.message || 'An unexpected error occurred.',
+      message: isProduction && isInternalError ? 'An unexpected error occurred.' : err.message || 'An unexpected error occurred.',
       correlationId: req.correlationId
     }
   };
 
-  if (err.details) {
+  if (err.details && (!isProduction || !isInternalError)) {
     response.error.details = err.details;
   }
 
-  if (process.env.NODE_ENV === 'development' && statusCode === 500) {
+  if (!isProduction && process.env.NODE_ENV === 'development' && statusCode === 500) {
     response.error.stack = err.stack;
   }
 
