@@ -2,6 +2,7 @@ const assert = require('assert');
 const request = require('supertest');
 const path = require('path');
 const fs = require('fs');
+const crypto = require('crypto');
 const { getDatabase, closeDatabase } = require('../db/database');
 const { seedDatabase } = require('../db/seed');
 
@@ -13,6 +14,7 @@ process.env.NODE_ENV = 'test';
 closeDatabase();
 
 const { app, initializeApp } = require('../server');
+const config = require('../config');
 initializeApp();
 
 const colors = {
@@ -463,6 +465,30 @@ async function startSuite() {
   });
 
   // 13. Billing Webhook and Subscription Transition
+  await runTest('13.0 Webhook rejects unsigned and invalid-signature requests', async () => {
+    const webhookPayload = {
+      id: 'evt_unsigned_test',
+      type: 'checkout.session.completed',
+      data: {
+        userId: freeUserId,
+        planId: 'premium'
+      }
+    };
+
+    const unsignedRes = await request(app)
+      .post('/api/v1/billing/webhook')
+      .send(webhookPayload);
+    assert.strictEqual(unsignedRes.status, 401);
+    assert.strictEqual(unsignedRes.body.error.code, 'WEBHOOK_SIGNATURE_REQUIRED');
+
+    const invalidSignatureRes = await request(app)
+      .post('/api/v1/billing/webhook')
+      .set('x-webhook-signature', 'invalid-signature')
+      .send(webhookPayload);
+    assert.strictEqual(invalidSignatureRes.status, 401);
+    assert.strictEqual(invalidSignatureRes.body.error.code, 'INVALID_WEBHOOK_SIGNATURE');
+  });
+
   await runTest('13.1 Webhook checkout event updates user subscription to Premium idempotently', async () => {
     const webhookPayload = {
       id: 'evt_stripe_mock_9912',
@@ -472,9 +498,14 @@ async function startSuite() {
         planId: 'premium'
       }
     };
+    const webhookSignature = crypto
+      .createHmac('sha256', config.webhookSecret)
+      .update(JSON.stringify(webhookPayload))
+      .digest('hex');
 
     const whRes = await request(app)
       .post('/api/v1/billing/webhook')
+      .set('x-webhook-signature', webhookSignature)
       .send(webhookPayload);
 
     assert.strictEqual(whRes.status, 200, `Webhook response failed: ${JSON.stringify(whRes.body)}`);
@@ -491,6 +522,7 @@ async function startSuite() {
     // Duplicate webhook should return already_processed
     const dupRes = await request(app)
       .post('/api/v1/billing/webhook')
+      .set('x-webhook-signature', webhookSignature)
       .send(webhookPayload);
 
     assert.strictEqual(dupRes.status, 200);
