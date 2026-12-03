@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_api_key_manager_status_enum_values(self):
+        from app.api_key_manager import ApiKeyManagerStatus, ApiKeyManagerValidationError
+        record = ApiKeyManagerValidationError().create("enum-test", payload={"status": ApiKeyManagerStatus.ACTIVE})
+        self.assertEqual(record.status, "active")
+
 if __name__ == "__main__":
     unittest.main()
