@@ -640,15 +640,16 @@ const AdminView = {
     modalTitle.innerHTML = `📜 Audit Event Details`;
     modalBody.innerHTML = `
       <div style="margin-bottom: 1rem;">
-        <div style="font-size: 0.85rem; color: var(--text-muted);">Correlation ID: <code>${log.correlation_id}</code></div>
-        <div style="font-size: 0.85rem; color: var(--text-muted);">Actor: <strong>${log.actor_email}</strong> (${log.actor_id})</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted);">Correlation ID: <code>${this.escape(log.correlation_id)}</code></div>
+        <div style="font-size: 0.85rem; color: var(--text-muted);">Actor: <strong>${this.escape(log.actor_email)}</strong> (${this.escape(log.actor_id)})</div>
         <div style="font-size: 0.85rem; color: var(--text-muted);">Timestamp: ${new Date(log.created_at).toISOString()}</div>
       </div>
-      <div class="json-preview">${JSON.stringify(log.details, null, 2)}</div>
+      <div class="json-preview"></div>
       <div class="modal-footer">
         <button class="btn btn-secondary" onclick="App.closeModal()">Close</button>
       </div>
     `;
+    modalBody.querySelector('.json-preview').textContent = JSON.stringify(log.details, null, 2);
     modal.classList.add('active');
   },
 
