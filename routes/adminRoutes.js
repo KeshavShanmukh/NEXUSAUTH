@@ -358,8 +358,21 @@ router.get('/admins', requirePermission('admins:manage'), (req, res, next) => {
 router.post('/admins', requireSuperAdmin, async (req, res, next) => {
   try {
     const { email, password, firstName, lastName, role } = req.body;
-    if (!email || !password || !role) {
+    if (typeof email !== 'string' || typeof password !== 'string' || typeof role !== 'string' || !email.trim() || !password) {
       return res.status(400).json({ error: { message: 'Email, password, and role are required.' } });
+    }
+
+    const cleanEmail = email.trim().toLowerCase();
+    if (cleanEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return res.status(400).json({ error: { message: 'A valid email address is required.' } });
+    }
+
+    if (password.length < 12) {
+      return res.status(400).json({ error: { message: 'Administrator passwords must be at least 12 characters long.' } });
+    }
+
+    if ((firstName !== undefined && typeof firstName !== 'string') || (lastName !== undefined && typeof lastName !== 'string')) {
+      return res.status(400).json({ error: { message: 'Administrator names must be strings.' } });
     }
 
     if (!['super_admin', 'support_admin', 'auditor'].includes(role)) {
@@ -367,7 +380,7 @@ router.post('/admins', requireSuperAdmin, async (req, res, next) => {
     }
 
     const db = getDatabase();
-    const existing = db.prepare(`SELECT id FROM users WHERE lower(email) = ?`).get(email.toLowerCase());
+    const existing = db.prepare(`SELECT id FROM users WHERE lower(email) = ?`).get(cleanEmail);
     if (existing) {
       return res.status(409).json({ error: { message: 'An account with this email already exists.' } });
     }
@@ -380,7 +393,7 @@ router.post('/admins', requireSuperAdmin, async (req, res, next) => {
       db.prepare(`
         INSERT INTO users (id, email, password_hash, first_name, last_name, status, email_verified, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, 'active', 1, ?, ?)
-      `).run(adminId, email.toLowerCase(), passwordHash, firstName || '', lastName || '', now, now);
+      `).run(adminId, cleanEmail, passwordHash, firstName || '', lastName || '', now, now);
 
       const roleRecord = db.prepare(`SELECT id FROM roles WHERE name = ?`).get(role);
       db.prepare(`
@@ -396,13 +409,13 @@ router.post('/admins', requireSuperAdmin, async (req, res, next) => {
       targetResource: 'admin_user',
       targetId: adminId,
       outcome: 'success',
-      details: { email, role, firstName, lastName }
+      details: { email: cleanEmail, role, firstName, lastName }
     });
 
     res.status(201).json({
       success: true,
-      message: `Administrator ${email} created with role ${role}.`,
-      admin: { id: adminId, email, role, firstName, lastName }
+      message: `Administrator ${cleanEmail} created with role ${role}.`,
+      admin: { id: adminId, email: cleanEmail, role, firstName, lastName }
     });
   } catch (err) {
     next(err);

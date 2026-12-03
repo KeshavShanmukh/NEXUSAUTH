@@ -496,8 +496,8 @@ const AdminView = {
           <input type="email" id="new-admin-email" class="form-input" required />
         </div>
         <div class="form-group">
-          <label class="form-label">Password (Min 8 characters)</label>
-          <input type="password" id="new-admin-password" class="form-input" minlength="8" required />
+          <label class="form-label">Password (Min 12 characters)</label>
+          <input type="password" id="new-admin-password" class="form-input" minlength="12" required />
         </div>
         <div class="form-group">
           <label class="form-label">Administrative Role</label>
