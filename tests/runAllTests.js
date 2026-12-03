@@ -167,6 +167,30 @@ async function startSuite() {
     secondUserId = loginRes.body.user.id;
   });
 
+  await runTest('2.4 Feature consumption rejects invalid unit counts without changing quota', async () => {
+    const db = getDatabase();
+    const before = db.prepare(`
+      SELECT units_used FROM usage_summaries
+      WHERE user_id = ? AND feature_name = 'resume_creation'
+    `).get(secondUserId);
+    const beforeUsed = before ? before.units_used : 0;
+
+    for (const units of [0, -1, 1.5, '2', Number.MAX_SAFE_INTEGER + 1]) {
+      const res = await request(app)
+        .post('/api/v1/features/consume')
+        .set('Authorization', `Bearer ${secondUserToken}`)
+        .send({ featureName: 'resume_creation', units });
+
+      assert.strictEqual(res.status, 400, `units=${units} must be rejected`);
+    }
+
+    const after = db.prepare(`
+      SELECT units_used FROM usage_summaries
+      WHERE user_id = ? AND feature_name = 'resume_creation'
+    `).get(secondUserId);
+    assert.strictEqual(after ? after.units_used : 0, beforeUsed);
+  });
+
   // 3. Password Reset and Session Revocation
   await runTest('3.1 Password reset request and execution revokes existing sessions', async () => {
     // Get reset token

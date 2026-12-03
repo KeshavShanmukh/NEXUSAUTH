@@ -428,6 +428,10 @@ router.post('/consume', (req, res, next) => {
     return res.status(400).json({ error: { message: 'featureName is required' } });
   }
 
+  if (!Number.isSafeInteger(units) || units < 1) {
+    return res.status(400).json({ error: { message: 'units must be a positive safe integer' } });
+  }
+
   // Check idempotency first: if already processed, return existing
   if (idempotencyKey) {
     const db = getDatabase();
