@@ -2,13 +2,14 @@ const assert = require('assert');
 const request = require('supertest');
 const path = require('path');
 const fs = require('fs');
+process.env.NODE_ENV = 'test';
+process.env.CORS_ALLOWED_ORIGINS = 'https://trusted.example';
 const { getDatabase, closeDatabase } = require('../db/database');
 const { seedDatabase } = require('../db/seed');
 
 // Dedicated clean test database with unique identifier per execution
 const testDbPath = path.resolve(__dirname, `../data/test_${Date.now()}_${process.pid}.db`);
 process.env.DATABASE_PATH = testDbPath;
-process.env.NODE_ENV = 'test';
 
 closeDatabase();
 
@@ -47,6 +48,19 @@ async function startSuite() {
   console.log(`\n${colors.bold}${colors.cyan}================================================================${colors.reset}`);
   console.log(`${colors.bold}${colors.cyan}  🧪 Comprehensive Authentication & Usage Management Test Suite ${colors.reset}`);
   console.log(`${colors.bold}${colors.cyan}================================================================${colors.reset}\n`);
+
+  await runTest('CORS allows configured origins and rejects unlisted origins', async () => {
+    const allowed = await request(app)
+      .get('/health')
+      .set('Origin', 'https://trusted.example');
+    assert.strictEqual(allowed.headers['access-control-allow-origin'], 'https://trusted.example');
+    assert.strictEqual(allowed.headers['access-control-allow-credentials'], 'true');
+
+    const rejected = await request(app)
+      .get('/health')
+      .set('Origin', 'https://trusted.example.attacker.invalid');
+    assert.strictEqual(rejected.headers['access-control-allow-origin'], undefined);
+  });
 
   // Tokens cache
   let superAdminToken = '';
