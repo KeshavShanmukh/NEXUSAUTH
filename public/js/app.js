@@ -155,8 +155,8 @@ const App = {
       navRight.innerHTML = `
         <div style="display: flex; align-items: center; gap: 0.75rem;">
           <div style="text-align: right;">
-            <div style="font-size: 0.85rem; font-weight: 600;">${user.firstName || user.email}</div>
-            <div style="font-size: 0.75rem; color: var(--text-muted);">${user.roles.join(', ')}</div>
+            <div style="font-size: 0.85rem; font-weight: 600;">${this.escapeHtml(user.firstName || user.email)}</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">${this.escapeHtml(user.roles.join(', '))}</div>
           </div>
           ${State.isAdmin ? `
             <button class="btn btn-secondary btn-sm" onclick="State.setView(State.currentView === 'admin' ? 'user' : 'admin')">
@@ -167,6 +167,12 @@ const App = {
         </div>
       `;
     }
+  },
+
+  escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[character]);
   },
 
   currentRenderedView: null,
