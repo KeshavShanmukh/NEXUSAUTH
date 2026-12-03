@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_approval_service_status_enum_values(self):
+        from app.approval_service import ApprovalServiceStatus, ApprovalServiceValidationError
+        record = ApprovalServiceValidationError().create("enum-test", payload={"status": ApprovalServiceStatus.ACTIVE})
+        self.assertEqual(record.status, "active")
+
 if __name__ == "__main__":
     unittest.main()
