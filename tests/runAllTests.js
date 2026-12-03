@@ -195,6 +195,50 @@ async function startSuite() {
     assert.strictEqual(newLoginRes.status, 200);
   });
 
+  await runTest('3.2 Concurrent password resets can consume a token only once', async () => {
+    const registration = await request(app)
+      .post('/api/v1/auth/register')
+      .send({
+        email: 'concurrent-reset@example.com',
+        password: 'InitialPassword123!',
+        firstName: 'Concurrent',
+        lastName: 'Reset'
+      });
+    assert.strictEqual(registration.status, 201);
+    const userId = registration.body.user.id;
+
+    try {
+      const forgot = await request(app)
+        .post('/api/v1/auth/forgot-password')
+        .send({ email: 'concurrent-reset@example.com' });
+      assert.strictEqual(forgot.status, 200);
+      assert.ok(forgot.body.resetToken);
+
+      const candidates = ['FirstResetPassword456!', 'SecondResetPassword789!'];
+      const attempts = await Promise.all(candidates.map(async password => ({
+        password,
+        response: await request(app)
+          .post('/api/v1/auth/reset-password')
+          .send({ token: forgot.body.resetToken, newPassword: password })
+      })));
+
+      const successes = attempts.filter(attempt => attempt.response.status === 200);
+      const rejected = attempts.filter(attempt => attempt.response.status === 400);
+      assert.strictEqual(successes.length, 1);
+      assert.strictEqual(rejected.length, 1);
+
+      const login = await request(app)
+        .post('/api/v1/auth/login')
+        .send({
+          email: 'concurrent-reset@example.com',
+          password: successes[0].password
+        });
+      assert.strictEqual(login.status, 200);
+    } finally {
+      getDatabase().prepare(`DELETE FROM users WHERE id = ?`).run(userId);
+    }
+  });
+
   // 4. Unauthorized Access to Admin Endpoints
   await runTest('4.1 Unauthenticated request to admin endpoint returns 401', async () => {
     const res = await request(app).get('/api/v1/admin/dashboard');
