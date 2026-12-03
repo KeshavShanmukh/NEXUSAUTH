@@ -183,7 +183,11 @@ class QuotaService {
       const used = s ? s.units_used : 0;
       const effectiveLimit = (s && s.override_limit !== null) ? s.override_limit : e.monthly_limit;
       const remaining = effectiveLimit === -1 ? -1 : Math.max(0, effectiveLimit - used);
-      const percentUsed = effectiveLimit === -1 ? 0 : Math.min(100, Math.round((used / effectiveLimit) * 100));
+      const percentUsed = effectiveLimit === -1
+        ? 0
+        : effectiveLimit === 0
+          ? (used > 0 ? 100 : 0)
+          : Math.min(100, Math.round((used / effectiveLimit) * 100));
 
       return {
         featureName: e.feature_name,
