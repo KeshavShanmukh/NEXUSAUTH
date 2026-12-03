@@ -8,7 +8,7 @@ function correlationIdMiddleware(req, res, next) {
 
 function errorHandler(err, req, res, next) {
   const statusCode = err.statusCode || (err.status ? err.status : 500);
-  const errorCode = err.code || (statusCode === 404 ? 'NOT_FOUND' : statusCode === 403 ? 'FORBIDDEN' : statusCode === 401 ? 'UNAUTHORIZED' : 'INTERNAL_SERVER_ERROR');
+  const errorCode = err.code || (statusCode === 400 ? 'BAD_REQUEST' : statusCode === 404 ? 'NOT_FOUND' : statusCode === 403 ? 'FORBIDDEN' : statusCode === 401 ? 'UNAUTHORIZED' : 'INTERNAL_SERVER_ERROR');
 
   const response = {
     error: {
