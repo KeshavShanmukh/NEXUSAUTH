@@ -17,6 +17,13 @@ class CaseManagerStatus(str, Enum):
     PENDING = "pending"
 
 
+
+
+def _normalize_status(status: CaseManagerStatus | str) -> str:
+    if isinstance(status, CaseManagerStatus):
+        return status.value
+    return str(status)
+
 @dataclass(frozen=True, slots=True)
 class CaseManagerRecord:
     identifier: str
@@ -58,9 +65,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="create", service="case_manager", sequence=1)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=1)
 
 
@@ -76,9 +86,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="validate", service="case_manager", sequence=2)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=2)
 
 
@@ -94,9 +107,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="activate", service="case_manager", sequence=3)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=3)
 
 
@@ -112,9 +128,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="pause", service="case_manager", sequence=4)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=4)
 
 
@@ -130,9 +149,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="archive", service="case_manager", sequence=5)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=5)
 
 
@@ -148,9 +170,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="restore", service="case_manager", sequence=6)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=6)
 
 
@@ -166,9 +191,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="rotate", service="case_manager", sequence=7)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=7)
 
 
@@ -184,9 +212,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="refresh", service="case_manager", sequence=8)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=8)
 
 
@@ -202,9 +233,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="resolve", service="case_manager", sequence=9)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=9)
 
 
@@ -220,9 +254,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="approve", service="case_manager", sequence=10)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=10)
 
 
@@ -238,9 +275,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="reject", service="case_manager", sequence=11)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=11)
 
 
@@ -256,9 +296,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="assign", service="case_manager", sequence=12)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=12)
 
 
@@ -274,9 +317,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="unassign", service="case_manager", sequence=13)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=13)
 
 
@@ -292,9 +338,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="attach", service="case_manager", sequence=14)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=14)
 
 
@@ -310,9 +359,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="detach", service="case_manager", sequence=15)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=15)
 
 
@@ -328,9 +380,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="grant", service="case_manager", sequence=16)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=16)
 
 
@@ -346,9 +401,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="revoke", service="case_manager", sequence=17)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=17)
 
 
@@ -364,9 +422,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="enable", service="case_manager", sequence=18)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=18)
 
 
@@ -382,9 +443,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="disable", service="case_manager", sequence=19)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=19)
 
 
@@ -400,9 +464,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="publish", service="case_manager", sequence=20)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=20)
 
 
@@ -418,9 +485,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="unpublish", service="case_manager", sequence=21)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=21)
 
 
@@ -436,9 +506,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="start", service="case_manager", sequence=22)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=22)
 
 
@@ -454,9 +527,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="stop", service="case_manager", sequence=23)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=23)
 
 
@@ -472,9 +548,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="retry", service="case_manager", sequence=24)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=24)
 
 
@@ -490,9 +569,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="cancel", service="case_manager", sequence=25)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=25)
 
 
@@ -508,9 +590,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="complete", service="case_manager", sequence=26)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=26)
 
 
@@ -526,9 +611,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="reopen", service="case_manager", sequence=27)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=27)
 
 
@@ -544,9 +632,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="escalate", service="case_manager", sequence=28)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=28)
 
 
@@ -562,9 +653,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="deescalate", service="case_manager", sequence=29)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=29)
 
 
@@ -580,9 +674,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="suspend", service="case_manager", sequence=30)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=30)
 
 
@@ -598,9 +695,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="resume", service="case_manager", sequence=31)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=31)
 
 
@@ -616,9 +716,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="verify", service="case_manager", sequence=32)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=32)
 
 
@@ -634,9 +737,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="invalidate", service="case_manager", sequence=33)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=33)
 
 
@@ -652,9 +758,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="rotate_secret", service="case_manager", sequence=34)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=34)
 
 
@@ -670,9 +779,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="reconcile", service="case_manager", sequence=35)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=35)
 
 
@@ -688,9 +800,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="snapshot", service="case_manager", sequence=36)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=36)
 
 
@@ -706,9 +821,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="restore_snapshot", service="case_manager", sequence=37)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=37)
 
 
@@ -724,9 +842,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="calculate", service="case_manager", sequence=38)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=38)
 
 
@@ -742,9 +863,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="summarize", service="case_manager", sequence=39)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=39)
 
 
@@ -760,9 +884,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="normalize", service="case_manager", sequence=40)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=40)
 
 
@@ -778,9 +905,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="filter", service="case_manager", sequence=41)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=41)
 
 
@@ -796,9 +926,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="sort", service="case_manager", sequence=42)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=42)
 
 
@@ -814,9 +947,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="paginate", service="case_manager", sequence=43)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=43)
 
 
@@ -832,9 +968,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="export", service="case_manager", sequence=44)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=44)
 
 
@@ -850,9 +989,12 @@ class CaseManagerValidationError(CaseManagerError):
         values.update(operation="import", service="case_manager", sequence=45)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in CaseManagerStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, CaseManagerStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in CaseManagerStatus}:
             raise CaseManagerValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return CaseManagerRecord(identifier=identifier, subject=subject, payload=values, status=status, version=45)
 
 

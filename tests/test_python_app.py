@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_case_manager_status_enum_values(self):
+        from app.case_manager import CaseManagerStatus, CaseManagerValidationError
+        record = CaseManagerValidationError().create("enum-test", payload={"status": CaseManagerStatus.ACTIVE})
+        self.assertEqual(record.status, "active")
+
 if __name__ == "__main__":
     unittest.main()
