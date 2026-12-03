@@ -41,6 +41,26 @@ app.get('/health', (req, res) => {
   });
 });
 
+app.get('/ready', (req, res) => {
+  try {
+    getDatabase().prepare('SELECT 1').get();
+    return res.json({
+      status: 'ready',
+      timestamp: new Date().toISOString(),
+      service: 'platform-auth-usage-engine',
+      version: '1.0.0'
+    });
+  } catch {
+    return res.status(503).json({
+      status: 'not_ready',
+      error: {
+        code: 'DATABASE_UNAVAILABLE',
+        message: 'The database readiness check failed.'
+      }
+    });
+  }
+});
+
 // Mount Versioned API Routes
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/usage', usageRoutes);
