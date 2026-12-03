@@ -245,8 +245,8 @@ class AuthService {
           tempToken
         };
       } else {
-        // Validate mock/TOTP code (Accept '123456' as demo mock code or match secret)
-        if (mfaCode !== '123456' && mfaCode !== user.mfa_secret) {
+        const isDevelopmentMockCode = config.nodeEnv !== 'production' && mfaCode === '123456';
+        if (!isDevelopmentMockCode && mfaCode !== user.mfa_secret) {
           const err = new Error('Invalid multi-factor authentication code.');
           err.statusCode = 401;
           throw err;
