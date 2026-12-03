@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_device_registry_status_enum_values(self):
+        from app.device_registry import DeviceRegistryStatus,DeviceRegistryValidationError
+        record=DeviceRegistryValidationError().create("enum-test",payload={"status":DeviceRegistryStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
