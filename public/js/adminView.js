@@ -224,7 +224,7 @@ const AdminView = {
               <tbody>
                 ${a.featureBreakdown.map(f => `
                   <tr>
-                    <td><code>${f.feature_name}</code></td>
+                    <td><code>${this.escape(f.feature_name)}</code></td>
                     <td>${f.total_requests}</td>
                     <td><span style="color: #34d399;">${f.successful}</span></td>
                     <td><span style="color: ${f.failed > 0 ? '#fb7185' : 'inherit'};">${f.failed}</span></td>
