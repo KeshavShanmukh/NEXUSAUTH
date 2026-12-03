@@ -295,10 +295,17 @@ router.post('/resumes/:id/analyze', (req, res, next) => {
 });
 
 // POST /api/v1/jobs/match - Consumes 'job_matching' quota
-router.post('/match', (req, res, next) => {
+router.post('/jobs/match', (req, res, next) => {
   const correlationId = req.correlationId;
   const idempotencyKey = req.headers['idempotency-key'] || null;
-  const { jobDescription, targetRole } = req.body;
+  const { jobDescription, targetRole } = req.body || {};
+
+  if (typeof jobDescription !== 'string' || !jobDescription.trim() || jobDescription.length > 20000) {
+    return res.status(400).json({ error: { message: 'A job description of 1 to 20000 characters is required.' } });
+  }
+  if (targetRole !== undefined && targetRole !== null && typeof targetRole !== 'string') {
+    return res.status(400).json({ error: { message: 'Target role must be a string.' } });
+  }
 
   const quota = quotaService.checkAndConsumeQuota(req.user.id, 'job_matching', 1);
   if (!quota.allowed) {
