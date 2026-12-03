@@ -27,6 +27,10 @@ app.use(cookieParser(config.cookieSecret));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(correlationIdMiddleware);
+app.use((req, res, next) => {
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
 
 // Serve Static Frontend Assets
 app.use(express.static(path.join(__dirname, 'public')));
