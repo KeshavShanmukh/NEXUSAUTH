@@ -55,6 +55,13 @@ async function startSuite() {
   let freeUserId = '';
   let secondUserId = '';
 
+  await runTest('0.1 API requests include general rate-limit headers', async () => {
+    const res = await request(app).get('/api/v1/plans');
+
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.headers['ratelimit-limit'], '500');
+  });
+
   // 1. Successful and Unsuccessful Login
   await runTest('1.1 Super Admin successful login', async () => {
     const res = await request(app)

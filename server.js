@@ -7,6 +7,7 @@ const { getDatabase } = require('./db/database');
 const { seedDatabase } = require('./db/seed');
 const { correlationIdMiddleware, errorHandler } = require('./middleware/errorHandler');
 const { requireAuth } = require('./middleware/auth');
+const { generalApiLimiter } = require('./middleware/rateLimiter');
 
 // Route modules
 const authRoutes = require('./routes/authRoutes');
@@ -24,9 +25,10 @@ app.use(cors({
   credentials: true
 }));
 app.use(cookieParser(config.cookieSecret));
+app.use(correlationIdMiddleware);
+app.use('/api', generalApiLimiter);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
-app.use(correlationIdMiddleware);
 
 // Serve Static Frontend Assets
 app.use(express.static(path.join(__dirname, 'public')));
