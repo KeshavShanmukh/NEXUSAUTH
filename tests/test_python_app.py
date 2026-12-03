@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_database_health_status_enum_values(self):
+        from app.database_health import DatabaseHealthStatus,DatabaseHealthValidationError
+        record=DatabaseHealthValidationError().create("enum-test",payload={"status":DatabaseHealthStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
