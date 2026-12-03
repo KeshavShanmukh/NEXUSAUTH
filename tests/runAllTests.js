@@ -414,6 +414,46 @@ async function startSuite() {
     assert.strictEqual(log.target_id, secondUserId);
   });
 
+  await runTest('10.2 Plan updates reject invalid prices and entitlement limits without saving', async () => {
+    const db = getDatabase();
+    const planBefore = db.prepare(`
+      SELECT price_monthly_cents FROM subscription_plans WHERE id = 'free'
+    `).get();
+    const entitlementBefore = db.prepare(`
+      SELECT monthly_limit, daily_limit, is_enabled
+      FROM feature_entitlements WHERE plan_id = 'free' AND feature_name = 'resume_creation'
+    `).get();
+
+    const invalidUpdates = [
+      { priceMonthlyCents: -1 },
+      { priceMonthlyCents: 1.5 },
+      { entitlements: [{ featureName: 'resume_creation', monthlyLimit: -2 }] },
+      { entitlements: [{ featureName: 'resume_creation', dailyLimit: 1.5 }] },
+      { entitlements: [{ featureName: 'resume_creation', isEnabled: 'false' }] }
+    ];
+
+    for (const update of invalidUpdates) {
+      const res = await request(app)
+        .patch('/api/v1/admin/plans/free')
+        .set('Authorization', `Bearer ${superAdminToken}`)
+        .send(update);
+
+      assert.strictEqual(res.status, 400);
+    }
+
+    assert.deepStrictEqual(
+      db.prepare(`SELECT price_monthly_cents FROM subscription_plans WHERE id = 'free'`).get(),
+      planBefore
+    );
+    assert.deepStrictEqual(
+      db.prepare(`
+        SELECT monthly_limit, daily_limit, is_enabled
+        FROM feature_entitlements WHERE plan_id = 'free' AND feature_name = 'resume_creation'
+      `).get(),
+      entitlementBefore
+    );
+  });
+
   // 11. Suspended Accounts Block Access
   await runTest('11.1 Admin suspends user, immediately revoking active sessions and blocking API access', async () => {
     // Admin suspends second user
