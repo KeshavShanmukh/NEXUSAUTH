@@ -5,6 +5,10 @@ const { runMigrations } = require('./migrate');
 const config = require('../config');
 
 function seedDatabase(dbInstance = null) {
+  if (config.nodeEnv === 'production') {
+    throw new Error('Database seeding is disabled in production to prevent creation of default accounts.');
+  }
+
   const db = dbInstance || getDatabase();
   runMigrations(db);
 
