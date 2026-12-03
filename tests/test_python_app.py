@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_backup_manager_status_enum_values(self):
+        from app.backup_manager import BackupManagerStatus, BackupManagerValidationError
+        record = BackupManagerValidationError().create("enum-test", payload={"status": BackupManagerStatus.ACTIVE})
+        self.assertEqual(record.status, "active")
+
 if __name__ == "__main__":
     unittest.main()
