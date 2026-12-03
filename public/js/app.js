@@ -221,7 +221,13 @@ const App = {
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
     const icons = { success: '✔', error: '✖', warning: '⚠️', info: 'ℹ️' };
-    toast.innerHTML = `<span>${icons[type] || 'ℹ️'}</span> <span>${message}</span>`;
+    const icon = document.createElement('span');
+    icon.textContent = icons[type] || 'ℹ️';
+    const messageElement = document.createElement('span');
+    messageElement.textContent = String(message);
+    toast.appendChild(icon);
+    toast.appendChild(document.createTextNode(' '));
+    toast.appendChild(messageElement);
 
     container.appendChild(toast);
 
