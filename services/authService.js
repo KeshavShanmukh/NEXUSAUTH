@@ -406,11 +406,14 @@ class AuthService {
       ipAddress
     });
 
-    return {
+    const response = {
       success: true,
-      message: 'Password reset link sent.',
-      resetToken: rawToken // Returned for local testing and UI demonstration
+      message: 'If that email address is in our database, we will send a password reset link.'
     };
+    if (config.nodeEnv !== 'production') {
+      response.resetToken = rawToken;
+    }
+    return response;
   }
 
   async resetPassword({ token, newPassword, ipAddress = '' }) {

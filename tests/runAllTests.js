@@ -4,6 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const { getDatabase, closeDatabase } = require('../db/database');
 const { seedDatabase } = require('../db/seed');
+const config = require('../config');
 
 // Dedicated clean test database with unique identifier per execution
 const testDbPath = path.resolve(__dirname, `../data/test_${Date.now()}_${process.pid}.db`);
@@ -54,6 +55,27 @@ async function startSuite() {
   let secondUserToken = '';
   let freeUserId = '';
   let secondUserId = '';
+
+  await runTest('0.1 Production password-reset responses hide account and token details', async () => {
+    const previousNodeEnv = config.nodeEnv;
+    config.nodeEnv = 'production';
+
+    try {
+      const knownAccount = await request(app)
+        .post('/api/v1/auth/forgot-password')
+        .send({ email: 'freeuser@example.com' });
+      const unknownAccount = await request(app)
+        .post('/api/v1/auth/forgot-password')
+        .send({ email: 'not-registered@example.com' });
+
+      assert.strictEqual(knownAccount.status, 200);
+      assert.strictEqual(unknownAccount.status, 200);
+      assert.deepStrictEqual(knownAccount.body, unknownAccount.body);
+      assert.strictEqual(knownAccount.body.resetToken, undefined);
+    } finally {
+      config.nodeEnv = previousNodeEnv;
+    }
+  });
 
   // 1. Successful and Unsuccessful Login
   await runTest('1.1 Super Admin successful login', async () => {
