@@ -7,7 +7,7 @@ const { getDatabase } = require('../db/database');
 function sanitizeAuditPayload(obj) {
   if (!obj || typeof obj !== 'object') return obj;
   const sanitized = Array.isArray(obj) ? [] : {};
-  const sensitiveKeys = ['password', 'password_hash', 'token', 'secret', 'mfa_secret', 'apiKey', 'authorization'];
+  const sensitiveKeys = ['password', 'password_hash', 'token', 'secret', 'mfa_secret', 'apikey', 'authorization'];
 
   for (const [key, value] of Object.entries(obj)) {
     if (sensitiveKeys.some(s => key.toLowerCase().includes(s))) {
