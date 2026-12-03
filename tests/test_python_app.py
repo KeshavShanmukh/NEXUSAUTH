@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_billing_meter_status_enum_values(self):
+        from app.billing_meter import BillingMeterStatus, BillingMeterValidationError
+        record = BillingMeterValidationError().create("enum-test", payload={"status": BillingMeterStatus.ACTIVE})
+        self.assertEqual(record.status, "active")
+
 if __name__ == "__main__":
     unittest.main()
