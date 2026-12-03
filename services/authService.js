@@ -561,6 +561,17 @@ class AuthService {
   }
 
   updateUserProfile(userId, { firstName, lastName }) {
+    const invalidName = [firstName, lastName].some(value =>
+      value !== undefined &&
+      value !== null &&
+      (typeof value !== 'string' || value.length > 100)
+    );
+    if (invalidName) {
+      const err = new Error('First and last names must be strings of at most 100 characters.');
+      err.statusCode = 400;
+      throw err;
+    }
+
     const now = new Date().toISOString();
     this.db.prepare(`
       UPDATE users

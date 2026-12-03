@@ -211,7 +211,30 @@ async function startSuite() {
   });
 
   // 5. Attempts to Escalate Normal Account to Admin
-  await runTest('5.1 Normal user cannot escalate to admin via profile update or client manipulation', async () => {
+  await runTest('5.1 Profile updates reject malformed name fields without changing the user', async () => {
+    const db = getDatabase();
+    const before = db.prepare(`SELECT first_name, last_name FROM users WHERE id = ?`).get(freeUserId);
+
+    for (const payload of [
+      { firstName: 42 },
+      { lastName: { value: 'Smith' } },
+      { firstName: 'x'.repeat(101) }
+    ]) {
+      const res = await request(app)
+        .patch('/api/v1/auth/profile')
+        .set('Authorization', `Bearer ${freeUserToken}`)
+        .send(payload);
+
+      assert.strictEqual(res.status, 400);
+    }
+
+    assert.deepStrictEqual(
+      db.prepare(`SELECT first_name, last_name FROM users WHERE id = ?`).get(freeUserId),
+      before
+    );
+  });
+
+  await runTest('5.2 Normal user cannot escalate to admin via profile update or client manipulation', async () => {
     const res = await request(app)
       .patch('/api/v1/auth/profile')
       .set('Authorization', `Bearer ${freeUserToken}`)
