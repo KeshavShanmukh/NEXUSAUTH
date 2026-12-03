@@ -104,6 +104,16 @@ class QuotaService {
       // Check effective limit (admin override limit takes precedence if set)
       const effectiveLimit = summary.override_limit !== null ? summary.override_limit : ent.monthlyLimit;
       const currentUsed = summary.units_used;
+      const usageDate = now.substring(0, 10);
+      this.db.prepare(`
+        INSERT OR IGNORE INTO daily_usage_summaries
+          (user_id, feature_name, usage_date, units_used, created_at, updated_at)
+        VALUES (?, ?, ?, 0, ?, ?)
+      `).run(userId, featureName, usageDate, now, now);
+      const dailySummary = this.db.prepare(`
+        SELECT units_used FROM daily_usage_summaries
+        WHERE user_id = ? AND feature_name = ? AND usage_date = ?
+      `).get(userId, featureName, usageDate);
 
       // -1 represents unlimited
       if (effectiveLimit !== -1 && (currentUsed + units) > effectiveLimit) {
@@ -119,6 +129,21 @@ class QuotaService {
         };
       }
 
+      if (ent.dailyLimit !== -1 && dailySummary.units_used + units > ent.dailyLimit) {
+        const resetDate = new Date(`${usageDate}T00:00:00.000Z`);
+        resetDate.setUTCDate(resetDate.getUTCDate() + 1);
+        return {
+          allowed: false,
+          reason: 'daily_quota_exhausted',
+          featureName,
+          used: dailySummary.units_used,
+          limit: ent.dailyLimit,
+          remaining: Math.max(0, ent.dailyLimit - dailySummary.units_used),
+          resetDate: resetDate.toISOString(),
+          message: `Daily quota exceeded for ${featureName}. Used ${dailySummary.units_used}/${ent.dailyLimit}. Quota resets on ${resetDate.toLocaleDateString()}.`
+        };
+      }
+
       // Increment quota used
       const newUsed = currentUsed + units;
       this.db.prepare(`
@@ -126,6 +151,12 @@ class QuotaService {
         SET units_used = ?, updated_at = ?
         WHERE id = ?
       `).run(newUsed, now, summary.id);
+      const newDailyUsed = dailySummary.units_used + units;
+      this.db.prepare(`
+        UPDATE daily_usage_summaries
+        SET units_used = ?, updated_at = ?
+        WHERE user_id = ? AND feature_name = ? AND usage_date = ?
+      `).run(newDailyUsed, now, userId, featureName, usageDate);
 
       return {
         allowed: true,
@@ -133,6 +164,10 @@ class QuotaService {
         used: newUsed,
         limit: effectiveLimit,
         remaining: effectiveLimit === -1 ? -1 : Math.max(0, effectiveLimit - newUsed),
+        dailyUsed: newDailyUsed,
+        dailyLimit: ent.dailyLimit,
+        dailyRemaining: ent.dailyLimit === -1 ? -1 : Math.max(0, ent.dailyLimit - newDailyUsed),
+        usageDate,
         resetDate: period.end_date
       };
     });
@@ -143,15 +178,22 @@ class QuotaService {
   /**
    * Refunds quota if an operation failed after quota consumption
    */
-  refundQuota(userId, featureName, units = 1) {
+  refundQuota(userId, featureName, units = 1, usageDate = new Date().toISOString().substring(0, 10)) {
     const period = this.getCurrentPeriod(userId);
     const now = new Date().toISOString();
 
-    this.db.prepare(`
-      UPDATE usage_summaries
-      SET units_used = MAX(0, units_used - ?), updated_at = ?
-      WHERE user_id = ? AND quota_period_id = ? AND feature_name = ?
-    `).run(units, now, userId, period.id, featureName);
+    this.db.transaction(() => {
+      this.db.prepare(`
+        UPDATE usage_summaries
+        SET units_used = MAX(0, units_used - ?), updated_at = ?
+        WHERE user_id = ? AND quota_period_id = ? AND feature_name = ?
+      `).run(units, now, userId, period.id, featureName);
+      this.db.prepare(`
+        UPDATE daily_usage_summaries
+        SET units_used = MAX(0, units_used - ?), updated_at = ?
+        WHERE user_id = ? AND feature_name = ? AND usage_date = ?
+      `).run(units, now, userId, featureName, usageDate);
+    })();
   }
 
   getUserQuotas(userId) {
