@@ -53,7 +53,7 @@ router.post('/resumes', (req, res, next) => {
     const { title, targetRole, content } = req.body;
     if (!title) {
       // Refund if input validation fails
-      quotaService.refundQuota(req.user.id, 'resume_creation', 1);
+      quotaService.refundQuota(req.user.id, 'resume_creation', 1, quota.usageDate);
       return res.status(400).json({ error: { message: 'Resume title is required' } });
     }
 
@@ -92,7 +92,7 @@ router.post('/resumes', (req, res, next) => {
       quota: { remaining: quota.remaining, limit: quota.limit }
     });
   } catch (err) {
-    quotaService.refundQuota(req.user.id, 'resume_creation', 1);
+    quotaService.refundQuota(req.user.id, 'resume_creation', 1, quota.usageDate);
     usageService.recordUsageEvent({
       userId: req.user.id,
       featureName: 'resume_creation',
@@ -187,7 +187,7 @@ router.post('/resumes/:id/export-pdf', (req, res, next) => {
       quota: { remaining: quota.remaining, limit: quota.limit }
     });
   } catch (err) {
-    quotaService.refundQuota(req.user.id, 'pdf_exports', 1);
+    quotaService.refundQuota(req.user.id, 'pdf_exports', 1, quota.usageDate);
     usageService.recordUsageEvent({
       userId: req.user.id,
       featureName: 'pdf_exports',
@@ -281,7 +281,7 @@ router.post('/resumes/:id/analyze', (req, res, next) => {
       quota: { remaining: quota.remaining, limit: quota.limit }
     });
   } catch (err) {
-    quotaService.refundQuota(req.user.id, 'resume_analysis', 1);
+    quotaService.refundQuota(req.user.id, 'resume_analysis', 1, quota.usageDate);
     usageService.recordUsageEvent({
       userId: req.user.id,
       featureName: 'resume_analysis',
@@ -344,7 +344,7 @@ router.post('/match', (req, res, next) => {
       quota: { remaining: quota.remaining, limit: quota.limit }
     });
   } catch (err) {
-    quotaService.refundQuota(req.user.id, 'job_matching', 1);
+    quotaService.refundQuota(req.user.id, 'job_matching', 1, quota.usageDate);
     usageService.recordUsageEvent({
       userId: req.user.id,
       featureName: 'job_matching',
@@ -405,7 +405,7 @@ router.post('/suggest', (req, res, next) => {
       quota: { remaining: quota.remaining, limit: quota.limit }
     });
   } catch (err) {
-    quotaService.refundQuota(req.user.id, 'ai_suggestions', 1);
+    quotaService.refundQuota(req.user.id, 'ai_suggestions', 1, quota.usageDate);
     usageService.recordUsageEvent({
       userId: req.user.id,
       featureName: 'ai_suggestions',
@@ -456,7 +456,7 @@ router.post('/consume', (req, res, next) => {
   }
 
   if (simulateFailure) {
-    quotaService.refundQuota(req.user.id, featureName, units);
+    quotaService.refundQuota(req.user.id, featureName, units, quota.usageDate);
     usageService.recordUsageEvent({
       userId: req.user.id,
       featureName,

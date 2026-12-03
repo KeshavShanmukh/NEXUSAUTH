@@ -14,6 +14,7 @@ closeDatabase();
 
 const { app, initializeApp } = require('../server');
 initializeApp();
+const quotaService = require('../services/quotaService');
 
 const colors = {
   green: '\x1b[32m',
@@ -311,6 +312,53 @@ async function startSuite() {
     `).get(cUserId);
 
     assert.strictEqual(summary.units_used, 3, `Database units_used must be exactly 3, not ${summary.units_used}`);
+  });
+
+  await runTest('7.2 Daily entitlements are enforced and refunded with quota usage', async () => {
+    const db = getDatabase();
+    const featureName = 'linkedin_analysis';
+    const entitlement = db.prepare(`
+      SELECT monthly_limit, daily_limit FROM feature_entitlements
+      WHERE plan_id = 'free' AND feature_name = ?
+    `).get(featureName);
+    const period = quotaService.getCurrentPeriod(secondUserId);
+    let usageDate;
+
+    db.prepare(`
+      UPDATE feature_entitlements SET monthly_limit = -1, daily_limit = 2
+      WHERE plan_id = 'free' AND feature_name = ?
+    `).run(featureName);
+
+    try {
+      const consumed = quotaService.checkAndConsumeQuota(secondUserId, featureName, 2);
+      assert.strictEqual(consumed.allowed, true);
+      usageDate = consumed.usageDate;
+      const denied = quotaService.checkAndConsumeQuota(secondUserId, featureName, 1);
+      assert.strictEqual(denied.allowed, false);
+      assert.strictEqual(denied.reason, 'daily_quota_exhausted');
+      assert.strictEqual(denied.used, 2);
+      const expectedResetDate = new Date(`${usageDate}T00:00:00.000Z`);
+      expectedResetDate.setUTCDate(expectedResetDate.getUTCDate() + 1);
+      assert.strictEqual(denied.resetDate, expectedResetDate.toISOString());
+
+      quotaService.refundQuota(secondUserId, featureName, 1, usageDate);
+      const allowedAfterRefund = quotaService.checkAndConsumeQuota(secondUserId, featureName, 1);
+      assert.strictEqual(allowedAfterRefund.allowed, true);
+      assert.strictEqual(allowedAfterRefund.dailyUsed, 2);
+    } finally {
+      db.prepare(`
+        UPDATE feature_entitlements SET monthly_limit = ?, daily_limit = ?
+        WHERE plan_id = 'free' AND feature_name = ?
+      `).run(entitlement.monthly_limit, entitlement.daily_limit, featureName);
+      db.prepare(`
+        DELETE FROM usage_summaries
+        WHERE user_id = ? AND quota_period_id = ? AND feature_name = ?
+      `).run(secondUserId, period.id, featureName);
+      db.prepare(`
+        DELETE FROM daily_usage_summaries
+        WHERE user_id = ? AND feature_name = ? AND usage_date = ?
+      `).run(secondUserId, featureName, usageDate || new Date().toISOString().substring(0, 10));
+    }
   });
 
   // 8. Duplicate Requests and Idempotency

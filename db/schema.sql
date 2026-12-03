@@ -212,6 +212,21 @@ CREATE TABLE IF NOT EXISTS usage_summaries (
 
 CREATE INDEX IF NOT EXISTS idx_usage_summaries_user_period ON usage_summaries(user_id, quota_period_id);
 
+-- Daily counters keep configured daily limits enforceable without scanning events.
+CREATE TABLE IF NOT EXISTS daily_usage_summaries (
+    user_id TEXT NOT NULL,
+    feature_name TEXT NOT NULL,
+    usage_date TEXT NOT NULL,
+    units_used INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY(user_id, feature_name, usage_date),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_daily_usage_summaries_user_date
+    ON daily_usage_summaries(user_id, usage_date);
+
 -- 16. Append-Only Usage Events
 CREATE TABLE IF NOT EXISTS usage_events (
     id TEXT PRIMARY KEY,
