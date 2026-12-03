@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_credential_policy_status_enum_values(self):
+        from app.credential_policy import CredentialPolicyStatus,CredentialPolicyValidationError
+        record=CredentialPolicyValidationError().create("enum-test",payload={"status":CredentialPolicyStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
