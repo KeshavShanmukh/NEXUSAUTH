@@ -175,7 +175,8 @@ class UsageService {
       SELECT COUNT(DISTINCT user_id) as count FROM (
         SELECT user_id FROM usage_events WHERE created_at >= ?
         UNION
-        SELECT user_id FROM auth_events WHERE created_at >= ? AND user_id IS NOT NULL
+        SELECT user_id FROM auth_events
+        WHERE created_at >= ? AND user_id IS NOT NULL AND event_type = 'login_success'
       )
     `).get(oneDayAgo, oneDayAgo).count;
 
@@ -183,7 +184,8 @@ class UsageService {
       SELECT COUNT(DISTINCT user_id) as count FROM (
         SELECT user_id FROM usage_events WHERE created_at >= ?
         UNION
-        SELECT user_id FROM auth_events WHERE created_at >= ? AND user_id IS NOT NULL
+        SELECT user_id FROM auth_events
+        WHERE created_at >= ? AND user_id IS NOT NULL AND event_type = 'login_success'
       )
     `).get(sevenDaysAgo, sevenDaysAgo).count;
 
@@ -191,7 +193,8 @@ class UsageService {
       SELECT COUNT(DISTINCT user_id) as count FROM (
         SELECT user_id FROM usage_events WHERE created_at >= ?
         UNION
-        SELECT user_id FROM auth_events WHERE created_at >= ? AND user_id IS NOT NULL
+        SELECT user_id FROM auth_events
+        WHERE created_at >= ? AND user_id IS NOT NULL AND event_type = 'login_success'
       )
     `).get(thirtyDaysAgo, thirtyDaysAgo).count;
 
