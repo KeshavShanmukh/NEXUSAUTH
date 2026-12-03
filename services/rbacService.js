@@ -116,7 +116,9 @@ class RbacService {
     if (role.name === 'super_admin') {
       const activeSuperAdmins = this.countActiveSuperAdmins();
       if (activeSuperAdmins <= 1 && this.isSuperAdmin(userId)) {
-        throw new Error('Cannot revoke super_admin role: Platform must have at least one active Super Administrator.');
+        const err = new Error('Cannot revoke super_admin role: Platform must have at least one active Super Administrator.');
+        err.statusCode = 400;
+        throw err;
       }
     }
 
@@ -133,7 +135,9 @@ class RbacService {
     if (this.isSuperAdmin(targetUserId) && newRoleName !== 'super_admin') {
       const activeCount = this.countActiveSuperAdmins();
       if (activeCount <= 1) {
-        throw new Error('Cannot demote the last active Super Administrator.');
+        const err = new Error('Cannot demote the last active Super Administrator.');
+        err.statusCode = 400;
+        throw err;
       }
     }
 
