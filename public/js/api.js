@@ -197,17 +197,6 @@ const API = {
     });
   },
 
-  simulateWebhookPayment(userId, planId) {
-    return this.request('/api/v1/billing/webhook', {
-      method: 'POST',
-      body: JSON.stringify({
-        id: `evt_sim_${Date.now()}`,
-        type: 'checkout.session.completed',
-        data: { userId, planId }
-      })
-    });
-  },
-
   // Admin Endpoints
   getAdminDashboard() {
     return this.request('/api/v1/admin/dashboard');

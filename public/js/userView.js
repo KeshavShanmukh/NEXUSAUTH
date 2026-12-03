@@ -555,15 +555,13 @@ const UserView = {
 
   async performInstantUpgrade() {
     App.closeModal();
-    App.showToast('Processing simulated payment webhook...', 'info');
+    App.showToast('Creating secure checkout session...', 'info');
     try {
-      // Simulate webhook payment completion
-      await API.simulateWebhookPayment(State.user.id, 'premium');
-      // Refresh profile
-      const prof = await API.getProfile();
-      State.setUser(prof.user);
-      App.showToast('Subscription upgraded to Premium Pro! Your quotas have expanded.', 'success');
-      await this.refresh();
+      const result = await API.createCheckout('premium');
+      App.showToast('Checkout session created. Premium activation completes after webhook confirmation.', 'success');
+      if (result.session?.checkoutUrl) {
+        window.open(result.session.checkoutUrl, '_blank', 'noopener');
+      }
     } catch (err) {
       App.showToast(err.message, 'error');
     }

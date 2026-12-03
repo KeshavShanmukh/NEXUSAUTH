@@ -28,18 +28,23 @@ router.post('/cancel', requireAuth, (req, res, next) => {
 });
 
 // POST /api/v1/billing/webhook
-// Supports HMAC signature header 'x-webhook-signature' or direct invocation for test events
+// Webhook requests must be authenticated with an HMAC signature.
 router.post('/webhook', (req, res, next) => {
   try {
     const signature = req.headers['x-webhook-signature'];
     const eventPayload = req.body;
 
-    // Verify signature if provided or required
-    if (signature) {
-      const isValid = billingService.verifyWebhookSignature(JSON.stringify(eventPayload), signature);
-      if (!isValid) {
-        return res.status(401).json({ error: { message: 'Invalid webhook signature.' } });
-      }
+    if (!signature) {
+      return res.status(401).json({
+        error: { code: 'WEBHOOK_SIGNATURE_REQUIRED', message: 'Webhook signature is required.' }
+      });
+    }
+
+    const isValid = billingService.verifyWebhookSignature(JSON.stringify(eventPayload), signature);
+    if (!isValid) {
+      return res.status(401).json({
+        error: { code: 'INVALID_WEBHOOK_SIGNATURE', message: 'Invalid webhook signature.' }
+      });
     }
 
     const result = billingService.processWebhookEvent(eventPayload, signature);
