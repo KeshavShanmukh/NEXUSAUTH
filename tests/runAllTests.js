@@ -4,6 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const { getDatabase, closeDatabase } = require('../db/database');
 const { seedDatabase } = require('../db/seed');
+const config = require('../config');
 
 // Dedicated clean test database with unique identifier per execution
 const testDbPath = path.resolve(__dirname, `../data/test_${Date.now()}_${process.pid}.db`);
@@ -54,6 +55,51 @@ async function startSuite() {
   let secondUserToken = '';
   let freeUserId = '';
   let secondUserId = '';
+
+  await runTest('0.1 Production rejects the development MFA code', async () => {
+    const db = getDatabase();
+    const user = db.prepare(`
+      SELECT id, mfa_enabled, mfa_secret FROM users WHERE email = 'admin@platform.local'
+    `).get();
+    const previousNodeEnv = config.nodeEnv;
+    let sessionToken = null;
+
+    db.prepare(`UPDATE users SET mfa_enabled = 1, mfa_secret = ? WHERE id = ?`)
+      .run('654321', user.id);
+    config.nodeEnv = 'production';
+
+    try {
+      const mockCodeResponse = await request(app)
+        .post('/api/v1/auth/login')
+        .send({
+          email: 'admin@platform.local',
+          password: 'SuperAdmin@2026Secure!',
+          mfaCode: '123456',
+          isAdminLogin: true
+        });
+      assert.strictEqual(mockCodeResponse.status, 401);
+
+      const validCodeResponse = await request(app)
+        .post('/api/v1/auth/login')
+        .send({
+          email: 'admin@platform.local',
+          password: 'SuperAdmin@2026Secure!',
+          mfaCode: '654321',
+          isAdminLogin: true
+        });
+      assert.strictEqual(validCodeResponse.status, 200);
+      sessionToken = validCodeResponse.body.token;
+    } finally {
+      config.nodeEnv = previousNodeEnv;
+      db.prepare(`UPDATE users SET mfa_enabled = ?, mfa_secret = ? WHERE id = ?`)
+        .run(user.mfa_enabled, user.mfa_secret, user.id);
+      if (sessionToken) {
+        await request(app)
+          .post('/api/v1/auth/logout')
+          .set('Authorization', `Bearer ${sessionToken}`);
+      }
+    }
+  });
 
   // 1. Successful and Unsuccessful Login
   await runTest('1.1 Super Admin successful login', async () => {
