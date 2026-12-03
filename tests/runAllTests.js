@@ -459,7 +459,16 @@ async function startSuite() {
       .set('Authorization', `Bearer ${superAdminToken}`)
       .send({ role: 'auditor' });
 
-    assert.strictEqual(demoteRes.status, 500 || demoteRes.status === 400);
+    assert.strictEqual(demoteRes.status, 400);
+    assert.ok(demoteRes.body.error.message.includes('last active Super Administrator'));
+
+    // Attempt to revoke the last super admin through the admin-management endpoint.
+    const revokeAdminRes = await request(app)
+      .delete(`/api/v1/admin/admins/${superAdminUser.id}`)
+      .set('Authorization', `Bearer ${superAdminToken}`);
+
+    assert.strictEqual(revokeAdminRes.status, 400);
+    assert.ok(revokeAdminRes.body.error.message.includes('at least one active Super Administrator'));
   });
 
   // 13. Billing Webhook and Subscription Transition
