@@ -33,6 +33,22 @@ router.get('/resumes', (req, res, next) => {
 router.post('/resumes', (req, res, next) => {
   const idempotencyKey = req.headers['idempotency-key'] || null;
   const correlationId = req.correlationId;
+  const { title, targetRole, content } = req.body || {};
+
+  if (typeof title !== 'string' || title.trim().length === 0) {
+    return res.status(400).json({ error: { code: 'INVALID_RESUME_TITLE', message: 'Resume title must be a non-empty string.' } });
+  }
+  if (title.trim().length > 200) {
+    return res.status(400).json({ error: { code: 'INVALID_RESUME_TITLE', message: 'Resume title must be 200 characters or fewer.' } });
+  }
+  if (targetRole !== undefined && (typeof targetRole !== 'string' || targetRole.trim().length === 0 || targetRole.trim().length > 120)) {
+    return res.status(400).json({ error: { code: 'INVALID_TARGET_ROLE', message: 'Target role must be a string of 120 characters or fewer.' } });
+  }
+  if (content !== undefined && typeof content !== 'object' && typeof content !== 'string') {
+    return res.status(400).json({ error: { code: 'INVALID_RESUME_CONTENT', message: 'Resume content must be an object or string.' } });
+  }
+  const normalizedTitle = title.trim();
+  const normalizedTargetRole = targetRole !== undefined ? targetRole.trim() : undefined;
 
   // 1. Concurrency-safe quota check & atomic consumption
   const quota = quotaService.checkAndConsumeQuota(req.user.id, 'resume_creation', 1);
@@ -50,13 +66,6 @@ router.post('/resumes', (req, res, next) => {
   }
 
   try {
-    const { title, targetRole, content } = req.body;
-    if (!title) {
-      // Refund if input validation fails
-      quotaService.refundQuota(req.user.id, 'resume_creation', 1);
-      return res.status(400).json({ error: { message: 'Resume title is required' } });
-    }
-
     const db = getDatabase();
     const resumeId = `res_${uuidv4()}`;
     const now = new Date().toISOString();
@@ -67,8 +76,8 @@ router.post('/resumes', (req, res, next) => {
     `).run(
       resumeId,
       req.user.id,
-      title,
-      targetRole || 'Software Professional',
+      normalizedTitle,
+      normalizedTargetRole || 'Software Professional',
       typeof content === 'object' ? JSON.stringify(content) : (content || '{}'),
       now,
       now
@@ -82,13 +91,13 @@ router.post('/resumes', (req, res, next) => {
       correlationId,
       idempotencyKey,
       unitsConsumed: 1,
-      metadata: { resumeId, title }
+      metadata: { resumeId, title: normalizedTitle }
     });
 
     res.status(201).json({
       success: true,
       message: 'Resume created successfully.',
-      resume: { id: resumeId, title, targetRole, status: 'draft', createdAt: now },
+      resume: { id: resumeId, title: normalizedTitle, targetRole: normalizedTargetRole, status: 'draft', createdAt: now },
       quota: { remaining: quota.remaining, limit: quota.limit }
     });
   } catch (err) {
