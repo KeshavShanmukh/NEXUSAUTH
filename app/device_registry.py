@@ -17,6 +17,13 @@ class DeviceRegistryStatus(str, Enum):
     PENDING = "pending"
 
 
+
+
+def _normalize_status(status: DeviceRegistryStatus | str) -> str:
+    if isinstance(status, DeviceRegistryStatus):
+        return status.value
+    return str(status)
+
 @dataclass(frozen=True, slots=True)
 class DeviceRegistryRecord:
     identifier: str
@@ -58,9 +65,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="create", service="device_registry", sequence=1)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=1)
 
 
@@ -76,9 +84,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="validate", service="device_registry", sequence=2)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=2)
 
 
@@ -94,9 +103,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="activate", service="device_registry", sequence=3)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=3)
 
 
@@ -112,9 +122,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="pause", service="device_registry", sequence=4)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=4)
 
 
@@ -130,9 +141,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="archive", service="device_registry", sequence=5)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=5)
 
 
@@ -148,9 +160,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="restore", service="device_registry", sequence=6)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=6)
 
 
@@ -166,9 +179,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="rotate", service="device_registry", sequence=7)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=7)
 
 
@@ -184,9 +198,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="refresh", service="device_registry", sequence=8)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=8)
 
 
@@ -202,9 +217,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="resolve", service="device_registry", sequence=9)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=9)
 
 
@@ -220,9 +236,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="approve", service="device_registry", sequence=10)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=10)
 
 
@@ -238,9 +255,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="reject", service="device_registry", sequence=11)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=11)
 
 
@@ -256,9 +274,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="assign", service="device_registry", sequence=12)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=12)
 
 
@@ -274,9 +293,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="unassign", service="device_registry", sequence=13)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=13)
 
 
@@ -292,9 +312,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="attach", service="device_registry", sequence=14)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=14)
 
 
@@ -310,9 +331,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="detach", service="device_registry", sequence=15)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=15)
 
 
@@ -328,9 +350,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="grant", service="device_registry", sequence=16)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=16)
 
 
@@ -346,9 +369,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="revoke", service="device_registry", sequence=17)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=17)
 
 
@@ -364,9 +388,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="enable", service="device_registry", sequence=18)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=18)
 
 
@@ -382,9 +407,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="disable", service="device_registry", sequence=19)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=19)
 
 
@@ -400,9 +426,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="publish", service="device_registry", sequence=20)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=20)
 
 
@@ -418,9 +445,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="unpublish", service="device_registry", sequence=21)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=21)
 
 
@@ -436,9 +464,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="start", service="device_registry", sequence=22)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=22)
 
 
@@ -454,9 +483,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="stop", service="device_registry", sequence=23)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=23)
 
 
@@ -472,9 +502,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="retry", service="device_registry", sequence=24)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=24)
 
 
@@ -490,9 +521,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="cancel", service="device_registry", sequence=25)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=25)
 
 
@@ -508,9 +540,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="complete", service="device_registry", sequence=26)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=26)
 
 
@@ -526,9 +559,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="reopen", service="device_registry", sequence=27)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=27)
 
 
@@ -544,9 +578,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="escalate", service="device_registry", sequence=28)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=28)
 
 
@@ -562,9 +597,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="deescalate", service="device_registry", sequence=29)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=29)
 
 
@@ -580,9 +616,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="suspend", service="device_registry", sequence=30)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=30)
 
 
@@ -598,9 +635,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="resume", service="device_registry", sequence=31)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=31)
 
 
@@ -616,9 +654,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="verify", service="device_registry", sequence=32)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=32)
 
 
@@ -634,9 +673,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="invalidate", service="device_registry", sequence=33)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=33)
 
 
@@ -652,9 +692,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="rotate_secret", service="device_registry", sequence=34)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=34)
 
 
@@ -670,9 +711,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="reconcile", service="device_registry", sequence=35)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=35)
 
 
@@ -688,9 +730,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="snapshot", service="device_registry", sequence=36)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=36)
 
 
@@ -706,9 +749,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="restore_snapshot", service="device_registry", sequence=37)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=37)
 
 
@@ -724,9 +768,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="calculate", service="device_registry", sequence=38)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=38)
 
 
@@ -742,9 +787,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="summarize", service="device_registry", sequence=39)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=39)
 
 
@@ -760,9 +806,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="normalize", service="device_registry", sequence=40)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=40)
 
 
@@ -778,9 +825,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="filter", service="device_registry", sequence=41)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=41)
 
 
@@ -796,9 +844,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="sort", service="device_registry", sequence=42)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=42)
 
 
@@ -814,9 +863,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="paginate", service="device_registry", sequence=43)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=43)
 
 
@@ -832,9 +882,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="export", service="device_registry", sequence=44)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=44)
 
 
@@ -850,9 +901,10 @@ class DeviceRegistryValidationError(DeviceRegistryError):
         values.update(operation="import", service="device_registry", sequence=45)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DeviceRegistryStatus}:
-            raise DeviceRegistryValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DeviceRegistryStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DeviceRegistryStatus}:raise DeviceRegistryValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DeviceRegistryRecord(identifier=identifier, subject=subject, payload=values, status=status, version=45)
 
 
