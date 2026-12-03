@@ -167,6 +167,56 @@ async function startSuite() {
     secondUserId = loginRes.body.user.id;
   });
 
+  await runTest('2.4 Changing password revokes other sessions and preserves current session', async () => {
+    const registration = await request(app)
+      .post('/api/v1/auth/register')
+      .send({
+        email: 'password-change@example.com',
+        password: 'InitialPassword123!',
+        firstName: 'Password',
+        lastName: 'Change'
+      });
+    assert.strictEqual(registration.status, 201);
+
+    const userId = registration.body.user.id;
+    try {
+      const currentLogin = await request(app)
+        .post('/api/v1/auth/login')
+        .send({ email: 'password-change@example.com', password: 'InitialPassword123!' });
+      const otherLogin = await request(app)
+        .post('/api/v1/auth/login')
+        .send({ email: 'password-change@example.com', password: 'InitialPassword123!' });
+      assert.strictEqual(currentLogin.status, 200);
+      assert.strictEqual(otherLogin.status, 200);
+
+      const change = await request(app)
+        .patch('/api/v1/auth/change-password')
+        .set('Authorization', `Bearer ${currentLogin.body.token}`)
+        .send({
+          currentPassword: 'InitialPassword123!',
+          newPassword: 'UpdatedPassword456!'
+        });
+      assert.strictEqual(change.status, 200);
+
+      const currentSession = await request(app)
+        .get('/api/v1/auth/me')
+        .set('Authorization', `Bearer ${currentLogin.body.token}`);
+      assert.strictEqual(currentSession.status, 200);
+
+      const otherSession = await request(app)
+        .get('/api/v1/auth/me')
+        .set('Authorization', `Bearer ${otherLogin.body.token}`);
+      assert.strictEqual(otherSession.status, 401);
+
+      const newPasswordLogin = await request(app)
+        .post('/api/v1/auth/login')
+        .send({ email: 'password-change@example.com', password: 'UpdatedPassword456!' });
+      assert.strictEqual(newPasswordLogin.status, 200);
+    } finally {
+      getDatabase().prepare(`DELETE FROM users WHERE id = ?`).run(userId);
+    }
+  });
+
   // 3. Password Reset and Session Revocation
   await runTest('3.1 Password reset request and execution revokes existing sessions', async () => {
     // Get reset token

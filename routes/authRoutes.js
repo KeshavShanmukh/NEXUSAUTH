@@ -157,7 +157,11 @@ router.patch('/profile', requireAuth, (req, res, next) => {
 router.patch('/change-password', requireAuth, async (req, res, next) => {
   try {
     const { currentPassword, newPassword } = req.body;
-    const result = await authService.changePassword(req.user.id, { currentPassword, newPassword });
+    const result = await authService.changePassword(req.user.id, {
+      currentPassword,
+      newPassword,
+      sessionId: req.user.sessionId
+    });
     res.status(200).json(result);
   } catch (err) {
     next(err);
