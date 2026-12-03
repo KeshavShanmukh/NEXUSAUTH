@@ -59,8 +59,8 @@ const UserView = {
       <div class="user-hero-card">
         <div>
           <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
-            <h2>Hello, ${user.firstName || user.email}!</h2>
-            <span class="badge ${plan.id === 'premium' ? 'badge-role' : 'badge-plan'}">${plan.name}</span>
+            <h2>Hello, ${this.escape(user.firstName || user.email)}!</h2>
+            <span class="badge ${plan.id === 'premium' ? 'badge-role' : 'badge-plan'}">${this.escape(plan.name)}</span>
             <span class="badge badge-active">Active</span>
           </div>
           <p>Manage your resumes, monitor monthly quotas, and leverage AI career optimization tools.</p>
