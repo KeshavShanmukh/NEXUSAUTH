@@ -434,23 +434,26 @@ router.patch('/admins/:userId/role', requireSuperAdmin, (req, res, next) => {
 router.delete('/admins/:userId', requireSuperAdmin, (req, res, next) => {
   try {
     const targetUserId = req.params.userId;
-    // Revoke admin roles
-    rbacService.revokeRole(targetUserId, 'super_admin', req.user);
-    rbacService.revokeRole(targetUserId, 'support_admin', req.user);
-    rbacService.revokeRole(targetUserId, 'auditor', req.user);
+    const db = getDatabase();
+    db.transaction(() => {
+      // Revoke admin roles
+      rbacService.revokeRole(targetUserId, 'super_admin', req.user);
+      rbacService.revokeRole(targetUserId, 'support_admin', req.user);
+      rbacService.revokeRole(targetUserId, 'auditor', req.user);
 
-    // Assign standard user role
-    rbacService.assignRole(targetUserId, 'user', req.user.id);
+      // Assign standard user role
+      rbacService.assignRole(targetUserId, 'user', req.user.id);
 
-    auditService.logAdminAction({
-      actorId: req.user.id,
-      actorEmail: req.user.email,
-      actionType: 'admin.revoke',
-      targetResource: 'admin_user',
-      targetId: targetUserId,
-      outcome: 'success',
-      details: { message: 'All administrative privileges revoked' }
-    });
+      auditService.logAdminAction({
+        actorId: req.user.id,
+        actorEmail: req.user.email,
+        actionType: 'admin.revoke',
+        targetResource: 'admin_user',
+        targetId: targetUserId,
+        outcome: 'success',
+        details: { message: 'All administrative privileges revoked' }
+      });
+    })();
 
     res.status(200).json({
       success: true,
