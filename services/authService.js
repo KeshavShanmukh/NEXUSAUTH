@@ -111,8 +111,16 @@ class AuthService {
   }
 
   async login({ email, password, mfaCode = null, ipAddress = '', userAgent = '', isAdminLogin = false }) {
-    if (!email || !password) {
-      throw new Error('Email and password are required');
+    if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
+      const err = new Error('Email and password are required');
+      err.statusCode = 400;
+      throw err;
+    }
+
+    if (mfaCode !== null && typeof mfaCode !== 'string') {
+      const err = new Error('MFA code must be a string');
+      err.statusCode = 400;
+      throw err;
     }
 
     const cleanEmail = email.trim().toLowerCase();
