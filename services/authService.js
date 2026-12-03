@@ -444,8 +444,16 @@ class AuthService {
     const now = new Date().toISOString();
 
     this.db.transaction(() => {
-      // Mark token used
-      this.db.prepare(`UPDATE password_reset_tokens SET used_at = ? WHERE id = ?`).run(now, record.id);
+      const tokenUpdate = this.db.prepare(`
+        UPDATE password_reset_tokens
+        SET used_at = ?
+        WHERE id = ? AND used_at IS NULL AND expires_at > ?
+      `).run(now, record.id, now);
+      if (tokenUpdate.changes !== 1) {
+        const err = new Error('Invalid or expired password reset link.');
+        err.statusCode = 400;
+        throw err;
+      }
 
       // Update password and clear failed attempts
       this.db.prepare(`
