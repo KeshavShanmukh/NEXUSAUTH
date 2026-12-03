@@ -17,6 +17,13 @@ class BillingMeterStatus(str, Enum):
     PENDING = "pending"
 
 
+
+
+def _normalize_status(status: BillingMeterStatus | str) -> str:
+    if isinstance(status, BillingMeterStatus):
+        return status.value
+    return str(status)
+
 @dataclass(frozen=True, slots=True)
 class BillingMeterRecord:
     identifier: str
@@ -58,9 +65,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="create", service="billing_meter", sequence=1)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=1)
 
 
@@ -76,9 +86,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="validate", service="billing_meter", sequence=2)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=2)
 
 
@@ -94,9 +107,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="activate", service="billing_meter", sequence=3)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=3)
 
 
@@ -112,9 +128,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="pause", service="billing_meter", sequence=4)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=4)
 
 
@@ -130,9 +149,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="archive", service="billing_meter", sequence=5)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=5)
 
 
@@ -148,9 +170,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="restore", service="billing_meter", sequence=6)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=6)
 
 
@@ -166,9 +191,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="rotate", service="billing_meter", sequence=7)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=7)
 
 
@@ -184,9 +212,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="refresh", service="billing_meter", sequence=8)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=8)
 
 
@@ -202,9 +233,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="resolve", service="billing_meter", sequence=9)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=9)
 
 
@@ -220,9 +254,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="approve", service="billing_meter", sequence=10)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=10)
 
 
@@ -238,9 +275,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="reject", service="billing_meter", sequence=11)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=11)
 
 
@@ -256,9 +296,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="assign", service="billing_meter", sequence=12)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=12)
 
 
@@ -274,9 +317,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="unassign", service="billing_meter", sequence=13)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=13)
 
 
@@ -292,9 +338,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="attach", service="billing_meter", sequence=14)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=14)
 
 
@@ -310,9 +359,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="detach", service="billing_meter", sequence=15)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=15)
 
 
@@ -328,9 +380,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="grant", service="billing_meter", sequence=16)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=16)
 
 
@@ -346,9 +401,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="revoke", service="billing_meter", sequence=17)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=17)
 
 
@@ -364,9 +422,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="enable", service="billing_meter", sequence=18)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=18)
 
 
@@ -382,9 +443,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="disable", service="billing_meter", sequence=19)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=19)
 
 
@@ -400,9 +464,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="publish", service="billing_meter", sequence=20)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=20)
 
 
@@ -418,9 +485,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="unpublish", service="billing_meter", sequence=21)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=21)
 
 
@@ -436,9 +506,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="start", service="billing_meter", sequence=22)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=22)
 
 
@@ -454,9 +527,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="stop", service="billing_meter", sequence=23)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=23)
 
 
@@ -472,9 +548,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="retry", service="billing_meter", sequence=24)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=24)
 
 
@@ -490,9 +569,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="cancel", service="billing_meter", sequence=25)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=25)
 
 
@@ -508,9 +590,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="complete", service="billing_meter", sequence=26)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=26)
 
 
@@ -526,9 +611,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="reopen", service="billing_meter", sequence=27)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=27)
 
 
@@ -544,9 +632,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="escalate", service="billing_meter", sequence=28)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=28)
 
 
@@ -562,9 +653,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="deescalate", service="billing_meter", sequence=29)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=29)
 
 
@@ -580,9 +674,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="suspend", service="billing_meter", sequence=30)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=30)
 
 
@@ -598,9 +695,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="resume", service="billing_meter", sequence=31)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=31)
 
 
@@ -616,9 +716,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="verify", service="billing_meter", sequence=32)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=32)
 
 
@@ -634,9 +737,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="invalidate", service="billing_meter", sequence=33)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=33)
 
 
@@ -652,9 +758,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="rotate_secret", service="billing_meter", sequence=34)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=34)
 
 
@@ -670,9 +779,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="reconcile", service="billing_meter", sequence=35)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=35)
 
 
@@ -688,9 +800,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="snapshot", service="billing_meter", sequence=36)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=36)
 
 
@@ -706,9 +821,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="restore_snapshot", service="billing_meter", sequence=37)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=37)
 
 
@@ -724,9 +842,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="calculate", service="billing_meter", sequence=38)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=38)
 
 
@@ -742,9 +863,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="summarize", service="billing_meter", sequence=39)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=39)
 
 
@@ -760,9 +884,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="normalize", service="billing_meter", sequence=40)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=40)
 
 
@@ -778,9 +905,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="filter", service="billing_meter", sequence=41)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=41)
 
 
@@ -796,9 +926,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="sort", service="billing_meter", sequence=42)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=42)
 
 
@@ -814,9 +947,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="paginate", service="billing_meter", sequence=43)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=43)
 
 
@@ -832,9 +968,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="export", service="billing_meter", sequence=44)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=44)
 
 
@@ -850,9 +989,12 @@ class BillingMeterValidationError(BillingMeterError):
         values.update(operation="import", service="billing_meter", sequence=45)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in BillingMeterStatus}:
+        raw_status = values.get("status", "active")
+        if isinstance(raw_status, BillingMeterStatus):
+            raw_status = raw_status.value
+        if raw_status not in {s.value for s in BillingMeterStatus}:
             raise BillingMeterValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        status = _normalize_status(raw_status)
         return BillingMeterRecord(identifier=identifier, subject=subject, payload=values, status=status, version=45)
 
 
