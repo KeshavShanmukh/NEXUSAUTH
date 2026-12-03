@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_cursor_codec_status_enum_values(self):
+        from app.cursor_codec import CursorCodecStatus,CursorCodecValidationError
+        record=CursorCodecValidationError().create("enum-test",payload={"status":CursorCodecStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
