@@ -462,6 +462,16 @@ async function startSuite() {
     assert.strictEqual(demoteRes.status, 500 || demoteRes.status === 400);
   });
 
+  await runTest('12.2 Admin receives 404 when deleting an unknown account', async () => {
+    const res = await request(app)
+      .delete('/api/v1/admin/users/nonexistent-user-id')
+      .set('Authorization', `Bearer ${superAdminToken}`)
+      .send({ reason: 'Regression test for missing account' });
+
+    assert.strictEqual(res.status, 404);
+    assert.strictEqual(res.body.error.message, 'User not found');
+  });
+
   // 13. Billing Webhook and Subscription Transition
   await runTest('13.1 Webhook checkout event updates user subscription to Premium idempotently', async () => {
     const webhookPayload = {

@@ -582,6 +582,13 @@ class AuthService {
       throw err;
     }
 
+    const targetUser = this.db.prepare(`SELECT email FROM users WHERE id = ?`).get(userId);
+    if (!targetUser) {
+      const err = new Error('User not found');
+      err.statusCode = 404;
+      throw err;
+    }
+
     // Safety guard: cannot delete the last active super admin!
     if (rbacService.isSuperAdmin(userId)) {
       const activeSuperAdmins = rbacService.countActiveSuperAdmins();
@@ -591,8 +598,6 @@ class AuthService {
         throw err;
       }
     }
-
-    const targetUser = this.db.prepare(`SELECT email FROM users WHERE id = ?`).get(userId);
 
     this.db.transaction(() => {
       // Cascade delete takes care of user_roles, user_sessions, quota_periods, usage_summaries, resumes
