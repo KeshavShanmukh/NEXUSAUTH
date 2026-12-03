@@ -213,7 +213,15 @@ class QuotaService {
 
   overrideUserQuota({ userId, featureName, newLimit, reason, adminUser }) {
     if (newLimit === undefined || newLimit === null || !featureName || !reason) {
-      throw new Error('featureName, newLimit, and reason are required');
+      const err = new Error('featureName, newLimit, and reason are required');
+      err.statusCode = 400;
+      throw err;
+    }
+
+    if (!Number.isSafeInteger(newLimit) || newLimit < -1) {
+      const err = new Error('newLimit must be a safe integer greater than or equal to -1');
+      err.statusCode = 400;
+      throw err;
     }
 
     const period = this.getCurrentPeriod(userId);
