@@ -1,7 +1,12 @@
 const { v4: uuidv4 } = require('uuid');
 
 function correlationIdMiddleware(req, res, next) {
-  req.correlationId = req.headers['x-correlation-id'] || `corr_${uuidv4()}`;
+  const suppliedId = req.headers['x-correlation-id'];
+  const isValidId = typeof suppliedId === 'string' &&
+    suppliedId.length <= 128 &&
+    /^[A-Za-z0-9._:-]+$/.test(suppliedId);
+
+  req.correlationId = isValidId ? suppliedId : `corr_${uuidv4()}`;
   res.setHeader('X-Correlation-ID', req.correlationId);
   next();
 }
