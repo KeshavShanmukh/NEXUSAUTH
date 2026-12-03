@@ -108,6 +108,41 @@ async function startSuite() {
     freeUserId = res.body.user.id;
   });
 
+  await runTest('1.5 Zero-limit quotas report finite usage percentages', async () => {
+    const db = getDatabase();
+    const featureNames = ['resume_creation', 'interview_practice'];
+    const originals = featureNames.map(featureName => ({
+      featureName,
+      monthlyLimit: db.prepare(`
+        SELECT monthly_limit FROM feature_entitlements
+        WHERE plan_id = 'free' AND feature_name = ?
+      `).get(featureName).monthly_limit
+    }));
+
+    try {
+      db.prepare(`
+        UPDATE feature_entitlements SET monthly_limit = 0
+        WHERE plan_id = 'free' AND feature_name IN (?, ?)
+      `).run(...featureNames);
+
+      const res = await request(app)
+        .get('/api/v1/usage/me/quotas')
+        .set('Authorization', `Bearer ${freeUserToken}`);
+
+      assert.strictEqual(res.status, 200);
+      const quotasByFeature = new Map(res.body.quotas.map(quota => [quota.featureName, quota]));
+      assert.strictEqual(quotasByFeature.get('resume_creation').percentUsed, 100);
+      assert.strictEqual(quotasByFeature.get('interview_practice').percentUsed, 0);
+    } finally {
+      for (const { featureName, monthlyLimit } of originals) {
+        db.prepare(`
+          UPDATE feature_entitlements SET monthly_limit = ?
+          WHERE plan_id = 'free' AND feature_name = ?
+        `).run(monthlyLimit, featureName);
+      }
+    }
+  });
+
   // 2. Duplicate Registration and Email Verification
   await runTest('2.1 User registration creates account with unverified email', async () => {
     const res = await request(app)
