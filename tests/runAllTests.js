@@ -345,6 +345,16 @@ async function startSuite() {
     `).get(secondUserId);
 
     assert.strictEqual(summary.units_used, firstUsed, 'Usage units must not be double counted');
+
+    const otherUserResponse = await request(app)
+      .post('/api/v1/features/consume')
+      .set('Authorization', `Bearer ${freeUserToken}`)
+      .set('idempotency-key', idempotencyKey)
+      .send({ featureName: 'job_matching', units: 1 });
+
+    assert.strictEqual(otherUserResponse.status, 200);
+    assert.strictEqual(otherUserResponse.body.isIdempotentReplay, undefined);
+    assert.strictEqual(otherUserResponse.body.event.userId, freeUserId);
   });
 
   // 9. Failed Operations and Retry Handling (Do not count failed operations)

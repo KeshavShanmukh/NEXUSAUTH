@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const { v4: uuidv4 } = require('uuid');
 const { getDatabase } = require('../db/database');
 const quotaService = require('./quotaService');
@@ -5,6 +6,16 @@ const quotaService = require('./quotaService');
 class UsageService {
   constructor(db = null) {
     this.db = db || getDatabase();
+  }
+
+  getIdempotencyStorageKey(userId, idempotencyKey) {
+    if (!idempotencyKey) return null;
+    const digest = crypto.createHash('sha256')
+      .update(userId)
+      .update('\0')
+      .update(idempotencyKey)
+      .digest('hex');
+    return `idem_${digest}`;
   }
 
   recordUsageEvent({
@@ -22,9 +33,12 @@ class UsageService {
     policyVersion = 'v1',
     metadata = {}
   }) {
-    // 1. Idempotency Check
+    const storageKey = this.getIdempotencyStorageKey(userId, idempotencyKey);
     if (idempotencyKey) {
-      const existing = this.db.prepare(`SELECT * FROM usage_events WHERE idempotency_key = ?`).get(idempotencyKey);
+      const existing = this.db.prepare(`
+        SELECT * FROM usage_events
+        WHERE user_id = ? AND idempotency_key IN (?, ?)
+      `).get(userId, storageKey, idempotencyKey);
       if (existing) {
         return {
           id: existing.id,
@@ -54,7 +68,7 @@ class UsageService {
       featureName,
       status,
       corrId,
-      idempotencyKey || null,
+      storageKey,
       status === 'success' ? unitsConsumed : 0, // Only success consumes quota units
       aiProvider || null,
       aiModel || null,
