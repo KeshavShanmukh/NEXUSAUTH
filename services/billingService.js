@@ -54,6 +54,39 @@ class BillingService {
       throw err;
     }
 
+    const invalidInput = message => {
+      const err = new Error(message);
+      err.statusCode = 400;
+      return err;
+    };
+
+    if (priceMonthlyCents !== undefined &&
+        (!Number.isSafeInteger(priceMonthlyCents) || priceMonthlyCents < 0)) {
+      throw invalidInput('priceMonthlyCents must be a non-negative safe integer');
+    }
+
+    if (entitlements !== undefined && !Array.isArray(entitlements)) {
+      throw invalidInput('entitlements must be an array');
+    }
+
+    for (const entitlement of entitlements || []) {
+      if (!entitlement || typeof entitlement !== 'object' || Array.isArray(entitlement) ||
+          typeof entitlement.featureName !== 'string' || !entitlement.featureName.trim()) {
+        throw invalidInput('Each entitlement must include a featureName');
+      }
+
+      for (const limit of ['monthlyLimit', 'dailyLimit']) {
+        if (entitlement[limit] !== undefined &&
+            (!Number.isSafeInteger(entitlement[limit]) || entitlement[limit] < -1)) {
+          throw invalidInput(`${limit} must be a safe integer greater than or equal to -1`);
+        }
+      }
+
+      if (entitlement.isEnabled !== undefined && typeof entitlement.isEnabled !== 'boolean') {
+        throw invalidInput('isEnabled must be a boolean');
+      }
+    }
+
     const now = new Date().toISOString();
 
     this.db.transaction(() => {
