@@ -381,6 +381,32 @@ async function startSuite() {
 
   // 10. Administrator Quota Overrides and Audit Events
   await runTest('10.1 Super Admin overrides user quota with documented reason and audit record', async () => {
+    const db = getDatabase();
+    const before = db.prepare(`
+      SELECT override_limit FROM usage_summaries
+      WHERE user_id = ? AND feature_name = 'job_matching'
+    `).get(secondUserId);
+    const beforeOverride = before ? before.override_limit : null;
+
+    for (const newLimit of [-2, 1.5, '75', Number.MAX_SAFE_INTEGER + 1]) {
+      const invalidRes = await request(app)
+        .patch(`/api/v1/admin/users/${secondUserId}/quotas`)
+        .set('Authorization', `Bearer ${superAdminToken}`)
+        .send({
+          featureName: 'job_matching',
+          newLimit,
+          reason: 'Regression test for invalid quota override values'
+        });
+
+      assert.strictEqual(invalidRes.status, 400, `newLimit=${newLimit} must be rejected`);
+    }
+
+    const after = db.prepare(`
+      SELECT override_limit FROM usage_summaries
+      WHERE user_id = ? AND feature_name = 'job_matching'
+    `).get(secondUserId);
+    assert.strictEqual(after ? after.override_limit : null, beforeOverride);
+
     const overrideRes = await request(app)
       .patch(`/api/v1/admin/users/${secondUserId}/quotas`)
       .set('Authorization', `Bearer ${superAdminToken}`)

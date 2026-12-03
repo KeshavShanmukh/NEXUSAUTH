@@ -326,7 +326,7 @@ router.patch('/users/:userId/quotas', requirePermission('quotas:manage'), (req, 
     const result = quotaService.overrideUserQuota({
       userId: targetUserId,
       featureName,
-      newLimit: parseInt(newLimit, 10),
+      newLimit,
       reason,
       adminUser: req.user
     });
