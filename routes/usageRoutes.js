@@ -3,6 +3,7 @@ const router = express.Router();
 const usageService = require('../services/usageService');
 const quotaService = require('../services/quotaService');
 const { requireAuth } = require('../middleware/auth');
+const { parsePagination } = require('../utils/pagination');
 
 // GET /api/v1/usage/me
 router.get('/me', requireAuth, (req, res, next) => {
@@ -20,8 +21,7 @@ router.get('/me', requireAuth, (req, res, next) => {
 // GET /api/v1/usage/me/history
 router.get('/me/history', requireAuth, (req, res, next) => {
   try {
-    const limit = parseInt(req.query.limit, 10) || 20;
-    const offset = parseInt(req.query.offset, 10) || 0;
+    const { limit, offset } = parsePagination(req.query.limit, req.query.offset, 20);
     const featureName = req.query.feature || null;
     const status = req.query.status || null;
 

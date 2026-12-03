@@ -10,6 +10,7 @@ const rbacService = require('../services/rbacService');
 const usageService = require('../services/usageService');
 const quotaService = require('../services/quotaService');
 const billingService = require('../services/billingService');
+const { parsePagination } = require('../utils/pagination');
 
 // All admin routes require authentication and admin role
 router.use(requireAuth, requireAdmin);
@@ -36,8 +37,7 @@ router.get('/dashboard', requirePermission('analytics:read'), (req, res, next) =
 router.get('/users', requirePermission('users:read'), (req, res, next) => {
   try {
     const db = getDatabase();
-    const limit = parseInt(req.query.limit, 10) || 20;
-    const offset = parseInt(req.query.offset, 10) || 0;
+    const { limit, offset } = parsePagination(req.query.limit, req.query.offset, 20);
     const search = req.query.search || '';
     const status = req.query.status || '';
     const plan = req.query.plan || '';
@@ -250,8 +250,7 @@ router.get('/usage/users/:userId', requirePermission('analytics:read'), (req, re
 // GET /api/v1/admin/usage/events
 router.get('/usage/events', requirePermission('analytics:read'), (req, res, next) => {
   try {
-    const limit = parseInt(req.query.limit, 10) || 50;
-    const offset = parseInt(req.query.offset, 10) || 0;
+    const { limit, offset } = parsePagination(req.query.limit, req.query.offset);
     const featureName = req.query.feature || null;
     const status = req.query.status || null;
     const userId = req.query.userId || null;
@@ -269,8 +268,7 @@ router.get('/usage/events', requirePermission('analytics:read'), (req, res, next
 // GET /api/v1/admin/audit-logs
 router.get('/audit-logs', requirePermission('audit:read'), (req, res, next) => {
   try {
-    const limit = parseInt(req.query.limit, 10) || 50;
-    const offset = parseInt(req.query.offset, 10) || 0;
+    const { limit, offset } = parsePagination(req.query.limit, req.query.offset);
     const actorId = req.query.actorId || null;
     const actionType = req.query.actionType || null;
     const outcome = req.query.outcome || null;
