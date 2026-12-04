@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_oauth_client_status_enum_values(self):
+        from app.oauth_client import OauthClientStatus,OauthClientValidationError
+        record=OauthClientValidationError().create("enum-test",payload={"status":OauthClientStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
