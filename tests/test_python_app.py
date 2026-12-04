@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_notification_center_status_enum_values(self):
+        from app.notification_center import NotificationCenterStatus,NotificationCenterValidationError
+        record=NotificationCenterValidationError().create("enum-test",payload={"status":NotificationCenterStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
