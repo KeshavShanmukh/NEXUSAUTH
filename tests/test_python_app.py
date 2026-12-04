@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_group_service_status_enum_values(self):
+        from app.group_service import GroupServiceStatus,GroupServiceValidationError
+        record=GroupServiceValidationError().create("enum-test",payload={"status":GroupServiceStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
