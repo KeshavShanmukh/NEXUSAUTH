@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_email_delivery_status_enum_values(self):
+        from app.email_delivery import EmailDeliveryStatus,EmailDeliveryValidationError
+        record=EmailDeliveryValidationError().create("enum-test",payload={"status":EmailDeliveryStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
