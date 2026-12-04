@@ -17,6 +17,13 @@ class DomainEventsStatus(str, Enum):
     PENDING = "pending"
 
 
+
+
+def _normalize_status(status: DomainEventsStatus | str) -> str:
+    if isinstance(status, DomainEventsStatus):
+        return status.value
+    return str(status)
+
 @dataclass(frozen=True, slots=True)
 class DomainEventsRecord:
     identifier: str
@@ -58,9 +65,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="create", service="domain_events", sequence=1)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=1)
 
 
@@ -76,9 +84,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="validate", service="domain_events", sequence=2)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=2)
 
 
@@ -94,9 +103,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="activate", service="domain_events", sequence=3)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=3)
 
 
@@ -112,9 +122,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="pause", service="domain_events", sequence=4)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=4)
 
 
@@ -130,9 +141,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="archive", service="domain_events", sequence=5)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=5)
 
 
@@ -148,9 +160,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="restore", service="domain_events", sequence=6)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=6)
 
 
@@ -166,9 +179,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="rotate", service="domain_events", sequence=7)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=7)
 
 
@@ -184,9 +198,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="refresh", service="domain_events", sequence=8)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=8)
 
 
@@ -202,9 +217,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="resolve", service="domain_events", sequence=9)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=9)
 
 
@@ -220,9 +236,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="approve", service="domain_events", sequence=10)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=10)
 
 
@@ -238,9 +255,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="reject", service="domain_events", sequence=11)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=11)
 
 
@@ -256,9 +274,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="assign", service="domain_events", sequence=12)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=12)
 
 
@@ -274,9 +293,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="unassign", service="domain_events", sequence=13)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=13)
 
 
@@ -292,9 +312,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="attach", service="domain_events", sequence=14)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=14)
 
 
@@ -310,9 +331,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="detach", service="domain_events", sequence=15)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=15)
 
 
@@ -328,9 +350,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="grant", service="domain_events", sequence=16)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=16)
 
 
@@ -346,9 +369,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="revoke", service="domain_events", sequence=17)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=17)
 
 
@@ -364,9 +388,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="enable", service="domain_events", sequence=18)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=18)
 
 
@@ -382,9 +407,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="disable", service="domain_events", sequence=19)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=19)
 
 
@@ -400,9 +426,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="publish", service="domain_events", sequence=20)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=20)
 
 
@@ -418,9 +445,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="unpublish", service="domain_events", sequence=21)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=21)
 
 
@@ -436,9 +464,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="start", service="domain_events", sequence=22)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=22)
 
 
@@ -454,9 +483,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="stop", service="domain_events", sequence=23)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=23)
 
 
@@ -472,9 +502,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="retry", service="domain_events", sequence=24)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=24)
 
 
@@ -490,9 +521,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="cancel", service="domain_events", sequence=25)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=25)
 
 
@@ -508,9 +540,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="complete", service="domain_events", sequence=26)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=26)
 
 
@@ -526,9 +559,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="reopen", service="domain_events", sequence=27)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=27)
 
 
@@ -544,9 +578,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="escalate", service="domain_events", sequence=28)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=28)
 
 
@@ -562,9 +597,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="deescalate", service="domain_events", sequence=29)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=29)
 
 
@@ -580,9 +616,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="suspend", service="domain_events", sequence=30)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=30)
 
 
@@ -598,9 +635,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="resume", service="domain_events", sequence=31)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=31)
 
 
@@ -616,9 +654,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="verify", service="domain_events", sequence=32)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=32)
 
 
@@ -634,9 +673,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="invalidate", service="domain_events", sequence=33)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=33)
 
 
@@ -652,9 +692,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="rotate_secret", service="domain_events", sequence=34)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=34)
 
 
@@ -670,9 +711,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="reconcile", service="domain_events", sequence=35)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=35)
 
 
@@ -688,9 +730,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="snapshot", service="domain_events", sequence=36)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=36)
 
 
@@ -706,9 +749,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="restore_snapshot", service="domain_events", sequence=37)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=37)
 
 
@@ -724,9 +768,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="calculate", service="domain_events", sequence=38)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=38)
 
 
@@ -742,9 +787,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="summarize", service="domain_events", sequence=39)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=39)
 
 
@@ -760,9 +806,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="normalize", service="domain_events", sequence=40)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=40)
 
 
@@ -778,9 +825,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="filter", service="domain_events", sequence=41)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=41)
 
 
@@ -796,9 +844,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="sort", service="domain_events", sequence=42)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=42)
 
 
@@ -814,9 +863,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="paginate", service="domain_events", sequence=43)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=43)
 
 
@@ -832,9 +882,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="export", service="domain_events", sequence=44)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=44)
 
 
@@ -850,9 +901,10 @@ class DomainEventsValidationError(DomainEventsError):
         values.update(operation="import", service="domain_events", sequence=45)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in DomainEventsStatus}:
-            raise DomainEventsValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,DomainEventsStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in DomainEventsStatus}:raise DomainEventsValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return DomainEventsRecord(identifier=identifier, subject=subject, payload=values, status=status, version=45)
 
 

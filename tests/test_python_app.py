@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_domain_events_status_enum_values(self):
+        from app.domain_events import DomainEventsStatus,DomainEventsValidationError
+        record=DomainEventsValidationError().create("enum-test",payload={"status":DomainEventsStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
