@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_invoice_service_status_enum_values(self):
+        from app.invoice_service import InvoiceServiceStatus,InvoiceServiceValidationError
+        record=InvoiceServiceValidationError().create("enum-test",payload={"status":InvoiceServiceStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
