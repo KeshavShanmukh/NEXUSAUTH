@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_migration_service_status_enum_values(self):
+        from app.migration_service import MigrationServiceStatus,MigrationServiceValidationError
+        record=MigrationServiceValidationError().create("enum-test",payload={"status":MigrationServiceStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
