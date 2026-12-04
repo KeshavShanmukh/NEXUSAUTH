@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_identity_linker_status_enum_values(self):
+        from app.identity_linker import IdentityLinkerStatus,IdentityLinkerValidationError
+        record=IdentityLinkerValidationError().create("enum-test",payload={"status":IdentityLinkerStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
