@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_feature_flags_status_enum_values(self):
+        from app.feature_flags import FeatureFlagsStatus,FeatureFlagsValidationError
+        record=FeatureFlagsValidationError().create("enum-test",payload={"status":FeatureFlagsStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
