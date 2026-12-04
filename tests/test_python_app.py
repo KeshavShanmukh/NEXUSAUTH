@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_mfa_orchestrator_status_enum_values(self):
+        from app.mfa_orchestrator import MfaOrchestratorStatus,MfaOrchestratorValidationError
+        record=MfaOrchestratorValidationError().create("enum-test",payload={"status":MfaOrchestratorStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
