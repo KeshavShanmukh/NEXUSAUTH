@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_maintenance_window_status_enum_values(self):
+        from app.maintenance_window import MaintenanceWindowStatus,MaintenanceWindowValidationError
+        record=MaintenanceWindowValidationError().create("enum-test",payload={"status":MaintenanceWindowStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()

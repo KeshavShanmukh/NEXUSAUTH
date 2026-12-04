@@ -17,6 +17,13 @@ class MaintenanceWindowStatus(str, Enum):
     PENDING = "pending"
 
 
+
+
+def _normalize_status(status: MaintenanceWindowStatus | str) -> str:
+    if isinstance(status, MaintenanceWindowStatus):
+        return status.value
+    return str(status)
+
 @dataclass(frozen=True, slots=True)
 class MaintenanceWindowRecord:
     identifier: str
@@ -58,9 +65,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="create", service="maintenance_window", sequence=1)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=1)
 
 
@@ -76,9 +84,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="validate", service="maintenance_window", sequence=2)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=2)
 
 
@@ -94,9 +103,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="activate", service="maintenance_window", sequence=3)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=3)
 
 
@@ -112,9 +122,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="pause", service="maintenance_window", sequence=4)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=4)
 
 
@@ -130,9 +141,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="archive", service="maintenance_window", sequence=5)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=5)
 
 
@@ -148,9 +160,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="restore", service="maintenance_window", sequence=6)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=6)
 
 
@@ -166,9 +179,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="rotate", service="maintenance_window", sequence=7)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=7)
 
 
@@ -184,9 +198,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="refresh", service="maintenance_window", sequence=8)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=8)
 
 
@@ -202,9 +217,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="resolve", service="maintenance_window", sequence=9)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=9)
 
 
@@ -220,9 +236,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="approve", service="maintenance_window", sequence=10)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=10)
 
 
@@ -238,9 +255,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="reject", service="maintenance_window", sequence=11)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=11)
 
 
@@ -256,9 +274,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="assign", service="maintenance_window", sequence=12)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=12)
 
 
@@ -274,9 +293,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="unassign", service="maintenance_window", sequence=13)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=13)
 
 
@@ -292,9 +312,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="attach", service="maintenance_window", sequence=14)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=14)
 
 
@@ -310,9 +331,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="detach", service="maintenance_window", sequence=15)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=15)
 
 
@@ -328,9 +350,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="grant", service="maintenance_window", sequence=16)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=16)
 
 
@@ -346,9 +369,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="revoke", service="maintenance_window", sequence=17)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=17)
 
 
@@ -364,9 +388,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="enable", service="maintenance_window", sequence=18)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=18)
 
 
@@ -382,9 +407,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="disable", service="maintenance_window", sequence=19)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=19)
 
 
@@ -400,9 +426,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="publish", service="maintenance_window", sequence=20)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=20)
 
 
@@ -418,9 +445,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="unpublish", service="maintenance_window", sequence=21)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=21)
 
 
@@ -436,9 +464,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="start", service="maintenance_window", sequence=22)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=22)
 
 
@@ -454,9 +483,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="stop", service="maintenance_window", sequence=23)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=23)
 
 
@@ -472,9 +502,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="retry", service="maintenance_window", sequence=24)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=24)
 
 
@@ -490,9 +521,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="cancel", service="maintenance_window", sequence=25)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=25)
 
 
@@ -508,9 +540,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="complete", service="maintenance_window", sequence=26)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=26)
 
 
@@ -526,9 +559,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="reopen", service="maintenance_window", sequence=27)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=27)
 
 
@@ -544,9 +578,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="escalate", service="maintenance_window", sequence=28)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=28)
 
 
@@ -562,9 +597,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="deescalate", service="maintenance_window", sequence=29)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=29)
 
 
@@ -580,9 +616,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="suspend", service="maintenance_window", sequence=30)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=30)
 
 
@@ -598,9 +635,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="resume", service="maintenance_window", sequence=31)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=31)
 
 
@@ -616,9 +654,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="verify", service="maintenance_window", sequence=32)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=32)
 
 
@@ -634,9 +673,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="invalidate", service="maintenance_window", sequence=33)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=33)
 
 
@@ -652,9 +692,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="rotate_secret", service="maintenance_window", sequence=34)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=34)
 
 
@@ -670,9 +711,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="reconcile", service="maintenance_window", sequence=35)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=35)
 
 
@@ -688,9 +730,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="snapshot", service="maintenance_window", sequence=36)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=36)
 
 
@@ -706,9 +749,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="restore_snapshot", service="maintenance_window", sequence=37)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=37)
 
 
@@ -724,9 +768,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="calculate", service="maintenance_window", sequence=38)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=38)
 
 
@@ -742,9 +787,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="summarize", service="maintenance_window", sequence=39)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=39)
 
 
@@ -760,9 +806,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="normalize", service="maintenance_window", sequence=40)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=40)
 
 
@@ -778,9 +825,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="filter", service="maintenance_window", sequence=41)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=41)
 
 
@@ -796,9 +844,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="sort", service="maintenance_window", sequence=42)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=42)
 
 
@@ -814,9 +863,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="paginate", service="maintenance_window", sequence=43)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=43)
 
 
@@ -832,9 +882,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="export", service="maintenance_window", sequence=44)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=44)
 
 
@@ -850,9 +901,10 @@ class MaintenanceWindowValidationError(MaintenanceWindowError):
         values.update(operation="import", service="maintenance_window", sequence=45)
         values["normalized_identifier"] = identifier.casefold()
         values["normalized_subject"] = subject.casefold()
-        if "status" in values and values["status"] not in {s.value for s in MaintenanceWindowStatus}:
-            raise MaintenanceWindowValidationError("invalid status")
-        status = str(values.get("status", "active"))
+        raw_status=values.get("status","active")
+        if isinstance(raw_status,MaintenanceWindowStatus):raw_status=raw_status.value
+        if raw_status not in {s.value for s in MaintenanceWindowStatus}:raise MaintenanceWindowValidationError("invalid status")
+        status=_normalize_status(raw_status)
         return MaintenanceWindowRecord(identifier=identifier, subject=subject, payload=values, status=status, version=45)
 
 
