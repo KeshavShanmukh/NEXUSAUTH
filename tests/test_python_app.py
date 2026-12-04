@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_job_scheduler_status_enum_values(self):
+        from app.job_scheduler import JobSchedulerStatus,JobSchedulerValidationError
+        record=JobSchedulerValidationError().create("enum-test",payload={"status":JobSchedulerStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
