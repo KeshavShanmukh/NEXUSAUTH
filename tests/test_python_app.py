@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_identity_registry_status_enum_values(self):
+        from app.identity_registry import IdentityRegistryStatus,IdentityRegistryValidationError
+        record=IdentityRegistryValidationError().create("enum-test",payload={"status":IdentityRegistryStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
