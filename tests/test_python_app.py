@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_integration_manager_status_enum_values(self):
+        from app.integration_manager import IntegrationManagerStatus,IntegrationManagerValidationError
+        record=IntegrationManagerValidationError().create("enum-test",payload={"status":IntegrationManagerStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
