@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_filter_engine_status_enum_values(self):
+        from app.filter_engine import FilterEngineStatus,FilterEngineValidationError
+        record=FilterEngineValidationError().create("enum-test",payload={"status":FilterEngineStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
