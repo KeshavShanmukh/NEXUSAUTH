@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_metrics_collector_status_enum_values(self):
+        from app.metrics_collector import MetricsCollectorStatus,MetricsCollectorValidationError
+        record=MetricsCollectorValidationError().create("enum-test",payload={"status":MetricsCollectorStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
