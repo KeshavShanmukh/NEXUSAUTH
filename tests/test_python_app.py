@@ -12,5 +12,11 @@ class PythonApplicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_application().handle("   ")
 
+
+    def test_login_risk_status_enum_values(self):
+        from app.login_risk import LoginRiskStatus,LoginRiskValidationError
+        record=LoginRiskValidationError().create("enum-test",payload={"status":LoginRiskStatus.ACTIVE})
+        self.assertEqual(record.status,"active")
+
 if __name__ == "__main__":
     unittest.main()
